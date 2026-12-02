@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Articles: English vs German</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: clear, friendly, focused on the task
+   IDEA a Swiss squared exercise book corrected in red pen
+   PICTURE three German > English lines with the teacher's red-pen article fixes
+   COLOUR white squared paper, near-black ink, red pen #d52b1e, fountain-pen blue, green for correct
+   TYPE Archivo 800 titles + Atkinson Hyperlegible text + Caveat for the pen
+   LAYOUT title across the top, corrected lines in a row below; sticky score bar; one calm exercise column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15181d);--ink:light-dark(#151a22,#eceef2);--mute:light-dark(#5a6270,#a3abb8);--grid:light-dark(#dfe6f0,#232933);--line:light-dark(#d5dbe4,#323a46);--pen:light-dark(#d52b1e,#ff7a6e);--blue:light-dark(#1f4fbf,#8fb0ff);--ok:light-dark(#1a7f4b,#5fd396);--card:light-dark(#ffffff,#1c2027);--tint:light-dark(#f3f6fa,#1f242c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,3.6vw,40px)}
+h2{font-size:clamp(26px,3.4vw,34px)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:900px;margin-inline:auto}
+header.band{padding-block:clamp(18px,2.4vw,30px)}
+.paper{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;border-bottom:3px solid var(--pen)}
+.hero{max-width:1160px;margin-inline:auto}
+.lead{max-width:70ch;margin:8px 0 0;font-size:16px;color:var(--mute)}
+.lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.ln{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 14px 8px;box-shadow:0 2px 0 var(--line)}
+.ln:nth-child(2){transform:rotate(-.6deg)}
+.ln .de{color:var(--mute);font-size:14px;margin:0}
+.ln .en{font-family:Archivo,sans-serif;font-weight:500;font-size:clamp(18px,1.9vw,21px);margin:10px 0 2px;line-height:1.2}
+.ln del{text-decoration:line-through 3px var(--pen);color:var(--mute)}
+.ln ins,.pen{font-family:Caveat,cursive;color:var(--pen);text-decoration:none;font-weight:700}
+.ln ins{display:inline-block;font-size:1.3em;transform:rotate(-5deg) translateY(-.35em);margin-inline:2px}
+.ln .pen{display:block;font-size:18px;line-height:1.1}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
+.bar .in{max-width:1160px;margin-inline:auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.nav{display:flex;gap:6px;overflow-x:auto;flex:1 1 420px}
+.nav a{flex:none;display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;background:var(--tint);color:var(--ink);text-decoration:none;font-size:15px;min-height:40px}
+.nav a[aria-current=page]{background:var(--blue);color:#fff}
+.nav a[aria-current=page] b{color:#fff}
+.nav a:hover:not([aria-current=page]){background:color-mix(in srgb,var(--blue) 14%,var(--tint))}
+.nav b{font-variant-numeric:tabular-nums;color:var(--blue);white-space:nowrap}
+.score{display:flex;align-items:center;gap:12px;flex:0 1 auto}
+.score .big{font-family:Archivo,sans-serif;font-weight:800;font-size:26px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.score .big small{font-size:16px;color:var(--mute);font-weight:500}
+.meter{width:120px;height:10px;border-radius:6px;background:var(--tint);overflow:hidden;display:flex}
+.meter i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.meter i+i{background:var(--pen);opacity:.55}
+.score .rev{font-size:14px;color:var(--mute);white-space:nowrap}
+main{min-height:70vh}
+section[hidden]{display:none}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.pager a{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border-radius:6px;font-weight:700;text-decoration:none;background:var(--tint);color:var(--blue)}
+.pager a.nx{background:var(--blue);color:#fff;margin-left:auto}
+.pager a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ghost.sm{min-height:40px;padding:6px 14px;font-size:15px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.cnt{font-weight:700;color:var(--blue);white-space:nowrap}
+.task{margin:10px 0 22px;max-width:65ch}
+.item{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.item .q{display:flex;gap:10px;font-weight:700;margin:0 0 10px}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row input{flex:1 1 160px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select{background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:9px 11px;min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible,.w:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button{cursor:pointer;border:0;border-radius:6px;background:var(--blue);color:#fff;padding:9px 18px;min-height:44px;font-weight:700}
+button:hover{filter:brightness(1.1)}
+button:disabled,input:disabled,select:disabled{opacity:.65;cursor:default}
+.is-ok input,.is-ok select,input.is-ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,var(--bg))}
+.is-rev input,.is-rev select,input.is-rev{border-color:var(--pen)}
+input.is-no{border-color:var(--pen)}
+.fb{margin:10px 0 0;font-size:16px}
+.fb:empty{display:none}
+.fb.ok b{color:var(--ok)}
+.fb.no b{color:var(--pen)}
+.fb.rev b{color:var(--blue)}
+.text{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:clamp(16px,3vw,28px);line-height:2.3;font-size:17px}
+.gw{white-space:nowrap}
+.gw sup{font-size:12px;color:var(--mute);margin-right:2px}
+.gw input{width:5.2em;min-height:36px;padding:3px 6px;text-align:center}
+.fbl{list-style:none;padding:0;margin:16px 0 0}
+.fbl li{padding:8px 12px;border-left:3px solid var(--line);margin-bottom:6px;background:var(--card);border-radius:0 6px 6px 0}
+.fbl li.ok{border-color:var(--ok)}.fbl li.no{border-color:var(--pen)}.fbl li.rev{border-color:var(--blue)}
+.mail{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.mail .top{padding:12px clamp(16px,3vw,28px);border-bottom:1px solid var(--line);font-size:15px;color:var(--mute);background:color-mix(in srgb,var(--blue) 6%,var(--card))}
+.mail .top b{color:var(--ink)}
+.mail .body{padding:clamp(16px,3vw,28px);line-height:1.9}
+.mail p{margin:0 0 14px}
+.w{cursor:pointer;border-radius:3px}
+.w:hover{background:color-mix(in srgb,var(--blue) 14%,transparent)}
+.w.found{text-decoration:underline wavy var(--pen) 2px;text-underline-offset:4px;color:var(--pen);font-weight:700}
+.w.fixed{color:var(--ok);text-decoration-color:var(--ok)}
+.w.nope{background:color-mix(in srgb,var(--mute) 18%,transparent)}
+.msg{min-height:1.6em;margin:12px 0;font-size:16px;color:var(--mute)}
+.fix .q{font-weight:400}
+.fix .q .was{color:var(--pen);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.legend span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15px}
+.sorts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sorts .item{margin:0}
+.sorts select{width:100%}
+.tools{display:flex;justify-content:flex-end;margin-top:8px}
+.ghost{background:transparent;color:var(--pen);border:1.5px solid var(--pen)}
+footer{border-top:1px solid var(--line);padding:22px max(5vw,16px) 36px;font-size:14px;color:var(--mute)}
+footer .wrap>*{max-width:70ch}
+footer b{color:var(--ink)}
+@media(max-width:760px){.lines{grid-template-columns:minmax(0,1fr);gap:8px}.ln:nth-child(2){transform:none}.sorts{grid-template-columns:minmax(0,1fr)}.meter{width:70px}.score .big{font-size:22px}}
+@media(max-width:600px){.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;flex-basis:100%}.nav a{flex:auto;justify-content:space-between;font-size:14px;padding:6px 10px}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band paper">
+  <div class="hero">
+    <h1>Articles: where English and German part ways</h1>
+    <p class="lead">English and German often use articles differently. Choose an exercise below. You get three tries for each answer.</p>
+    <div class="lines" aria-label="Examples">
+      <div class="ln"><p class="de">Das Leben ist schön.</p><p class="en"><del>The life</del> <ins>Life</ins> is beautiful.</p><span class="pen">general idea → no article</span></div>
+      <div class="ln"><p class="de">Sie ist Lehrerin.</p><p class="en">She is <ins>a</ins> teacher.</p><span class="pen">jobs → a / an</span></div>
+      <div class="ln"><p class="de">Sie spielt Klavier.</p><p class="en">She plays <ins>the</ins> piano.</p><span class="pen">instruments → the</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="in">
+    <nav class="nav" aria-label="Exercises">
+      <a href="#gaps">1 Fill the gaps <b id="n-gap"></b></a>
+      <a href="#mistakes">2 Find the mistakes <b id="n-err"></b></a>
+      <a href="#sort">3 Sort by rule <b id="n-sort"></b></a>
+      <a href="#translate">4 Translate <b id="n-tr"></b></a>
+    </nav>
+    <div class="score" aria-live="polite">
+      <span class="big" id="total"></span>
+      <span class="meter" aria-hidden="true"><i id="m-ok"></i><i id="m-rev"></i></span>
+      <span class="rev" id="revd"></span>
+      <button class="ghost sm" id="reset" type="button">Start again</button>
+    </div>
+  </div>
+</div>
+
+<main>
+<section class="band" id="gaps"><div class="wrap">
+  <div class="head"><h2>Exercise 1: Fill the gaps</h2><span class="cnt" id="c-gap"></span></div>
+  <p class="task">Write <b>a</b>, <b>an</b>, <b>the</b>, a possessive (<b>my, her …</b>) or a dash <b>–</b> if no word is needed (you can also type <b>x</b>). Press Enter or move to the next gap to check.</p>
+  <div class="text" id="gap"></div>
+  <ol class="fbl" id="gapfb"></ol>
+</div></section>
+<section class="band" id="mistakes"><div class="wrap">
+  <div class="head"><h2>Exercise 2: Find the mistakes</h2><span class="cnt" id="c-err"></span></div>
+  <p class="task">Nina from Lucerne wrote this email. It has <b>12 mistakes</b> with articles: some articles shouldn't be there, and some are missing. Click on a mistake, then type the correct version.</p>
+  <div class="mail">
+    <div class="top"><b>From:</b> Nina · <b>To:</b> Emma · <b>Subject:</b> News from Lucerne</div>
+    <div class="body" id="mail"></div>
+  </div>
+  <p class="msg" id="errmsg" aria-live="polite"></p>
+  <div id="fixes"></div>
+</div></section>
+<section class="band" id="sort"><div class="wrap">
+  <div class="head"><h2>Exercise 3: Sort by rule</h2><span class="cnt" id="c-sort"></span></div>
+  <p class="task">Which rule explains the article (or the missing article) in each sentence? Choose a category.</p>
+  <div class="legend" id="legend"></div>
+  <div class="sorts" id="sorts"></div>
+</div></section>
+<section class="band" id="translate"><div class="wrap">
+  <div class="head"><h2>Exercise 4: Translate into English</h2><span class="cnt" id="c-tr"></span></div>
+  <p class="task">Translate each sentence. Pay special attention to the articles. Press <b>Check</b> or Enter.</p>
+  <div id="tr"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><b>How this exercise was made</b><br>
+  Mr Churchman and Claude (an AI assistant made by Anthropic) wrote this together in December 2026. I chose the grammar points and set the tasks; Claude wrote the sentences and texts and built this page; I changed what needed changing and checked every answer myself. If the page marks your answer wrong and you think you are right, tell me – that is my mistake, not the computer's.</p>
+</div></footer>
+
+<script>
+{
+const TR=[
+ {de:"Meine Schwester ist Pflegefachfrau.",ans:"My sister is a nurse.",core:"my (?:older |younger |big |little )?sister(?: is|'s) a (?:qualified |trained )?nurse",tips:[[/\bis nurse\b|'s nurse/,"Jobs after <i>be</i> need <i>a</i> or <i>an</i>."]],fb:"In English, a job after <i>be</i> or <i>become</i> needs <i>a/an</i>."},
+ {de:"Das Leben in der Schweiz ist teuer.",ans:"Life in Switzerland is expensive.",core:"(?:life|living) in switzerland is (?:very |really |quite )?expensive|(?:life|living) is (?:very |really |quite )?expensive in switzerland",tips:[[/\bthe life\b/,"<i>Life</i> here means life in general. Abstract nouns used in a general sense take no article."],[/the switzerland/,"Most country names take no article: <i>Switzerland, Germany, Italy</i>."]],fb:"Abstract nouns used in a general sense take no article, and most country names don't take one either."},
+ {de:"Wir fahren jeden Morgen mit dem Zug nach Bern.",ans:"We go to Bern by train every morning.",t:"every morning",core:"we (?:usually |always )?(?:go|travel|commute|ride) (?:to berne? by train|by train to berne?|to berne? every morning by train)|we (?:usually |always )?(?:take|catch) the train to berne?",tips:[[/by the train|with the train|with train/,"With transport, English uses <i>by</i> + no article: <i>by train, by bus, by bike</i>."]],fb:"<i>by</i> + a means of transport takes no article: <i>by train</i>. (You can also say <i>take the train</i>.)"},
+ {de:"Nach dem Mittagessen gehe ich in die Bibliothek.",ans:"After lunch I go to the library.",t:"after (?:having |eating )?lunch",core:"i(?:'m| am|'ll| will)? (?:(?:always|usually|normally|often) )?(?:go|going|walk|walking|head|heading) (?:to|into) the library",tips:[[/the lunch/,"Meals take no article: <i>after lunch, before dinner</i>."],[/to library/,"Here it's one particular building, so it needs <i>the</i>."]],fb:"Meals (<i>breakfast, lunch, dinner</i>) normally take no article."},
+ {de:"Ich habe mir das Bein gebrochen.",ans:"I broke my leg.",core:"i(?: broke|(?: have|'ve) broken) my (?:left |right )?leg|i(?: have|'ve)(?: got)? a broken leg",tips:[[/the leg/,"For your own body, English uses <i>my, your, her …</i> – not <i>the</i>."],[/ me |myself/,"English doesn't need <i>me</i> or <i>myself</i> here."]],fb:"For parts of your own body, English uses <i>my, your, her …</i>, not <i>the</i>."},
+ {de:"Am Montag habe ich einen Test.",ans:"I have a test on Monday.",t:"on monday",core:"i(?: have| have got|'ve got|'ll have| will have|'m having| am having) (?:a test|an exam)|there(?: is|'s| will be|'ll be) a test",tips:[[/the monday/,"Days of the week take no article."],[/\b(?:at|in|am) monday/,"Check the preposition: <i>on</i> + day."]],fb:"Days of the week take no article: <i>on Monday</i>."},
+ {de:"Sie spielt jeden Tag Klavier.",ans:"She plays the piano every day.",t:"every day",core:"she (?:plays|practises|practices) the piano",tips:[[/(?:plays?|practi[sc]es?) piano/,"In British English, <i>play</i> + an instrument takes <i>the</i>."]],fb:"Here it's the other way round: in British English, <i>play</i> + a musical instrument takes <i>the</i>."},
+ {de:"Kannst du mir einen Rat geben?",ans:"Can you give me some advice?",core:"(?:please )?(?:can|could) you (?:please )?give me (?:some |a piece of |a bit of |a little )?advice(?: please)?",tips:[[/an advice|a advice|a good advice|advices/,"<i>Advice</i> is uncountable: you can't say <i>an advice</i>."],[/\btip\b/,"<i>A tip</i> is fine English, but practise the tricky word here: <i>advice</i>."]],fb:"<i>Advice</i> is uncountable: <i>some advice</i> or <i>a piece of advice</i>."},
+ {de:"Ich trainiere dreimal pro Woche.",ans:"I train three times a week.",t:"three times a week",core:"i (?:train|work out|exercise|do sport|go training|go to training|go to the gym)",tips:[[/per week/,"<i>Per week</i> is possible but formal. The natural way uses <i>a</i>, meaning <i>every</i>."],[/the week|in a week/,"For “how often”, English uses <i>a</i>, meaning <i>every</i>."]],fb:"For “how often”, English uses <i>a/an</i>, meaning <i>every</i>: <i>twice a day, once a month</i>."},
+ {de:"Das war so ein langweiliger Film!",ans:"That was such a boring film!",core:"(?:that|it|this) was such a boring (?:film|movie)|(?:that|it|this) was such a dull (?:film|movie)",tips:[[/so a /,"<i>so ein</i> is not <i>so a</i> in English."],[/^what a/,"That's correct English! But practise the structure here: <i>That was such a …</i>"]],fb:"<i>so ein</i> = <i>such a</i>."},
+ {de:"Wir haben eine halbe Stunde gewartet.",ans:"We waited half an hour.",core:"we(?: have| had|'ve)? waited (?:for )?half an hour",tips:[[/a half (?:an )?hour/,"Watch the word order: <i>half</i> comes first."]],fb:"The word order is different: <i>half an hour</i>."},
+ {de:"Die meisten Jugendlichen haben ein Handy.",ans:"Most teenagers have a mobile phone.",core:"most (?:teenagers|young people|teens|adolescents|youngsters) (?:have|have got|'ve got|own) a (?:mobile(?: phone)?|phone|smartphone|mobile-phone)",tips:[[/most of the/,"<i>Most of the</i> is for a particular group. Here we mean teenagers in general."],[/the most/,"<i>die meisten</i> = <i>most</i>, with no article. <i>The most</i> is for superlatives: <i>the most expensive</i>."],[/handy/,"<i>Handy</i> isn't English for a phone. Try <i>mobile (phone)</i>."]],fb:"<i>die meisten</i> = <i>most</i>, with no article."},
+ {de:"Der Peter wohnt an der Bahnhofstrasse.",ans:"Peter lives in Bahnhofstrasse.",core:"peter lives (?:in|on) bahnhofstrasse",tips:[[/the peter/,"No article before people's names in English – even if Swiss German says <i>de Peter</i>."],[/the bahnhofstrasse/,"Most street names take no article."]],fb:"Names of people and most street names take no article."},
+ {de:"Mein Bruder ist im Spital.",ans:"My brother is in hospital.",core:"my (?:older |younger |big |little )?brother(?: is|'s) in hospital",tips:[[/in the hospital/,"That's American English. In British English, a patient is <i>in hospital</i>, with no article."]],fb:"British English: someone who is there as a patient is <i>in hospital</i>, with no article."}
+];
+TR.forEach(x=>{
+  const re=new RegExp(x.t?`^(?:(?:${x.t}) )?(?:${x.core})(?: (?:${x.t}))?$`:`^(?:${x.core})$`),cnt=x.t&&new RegExp(`\\b(?:${x.t})\\b`,"g");
+  x.test=v=>re.test(v)&&(!x.t||(v.match(cnt)||[]).length===1);
+  if(x.t) x.tips.push([new RegExp(`^(?!(?:${x.t}) ).* (?:${x.t}) .+$`),"Watch the word order: in English, a time phrase like this usually goes at the start or the end of the sentence – not straight after the verb, as in German."]);
+});
+const Z=["-","–","—","x","0","/","nothing","no article","∅"];
+const GAPTEXT="Last year my cousin Lara, who wants to become {1} engineer, spent six months in {2} United Kingdom as {3} exchange student. She lived with a host family in York and went to {4} school by bus every day. {5} English food surprised her at first – she had never eaten beans for {6} breakfast before! But {7} food her host mother cooked was delicious. Twice {8} week she played {9} piano in the school orchestra. In {10} February she fell off her bike, broke {11} arm and had to spend a week in {12} hospital. It was such {13} shame! Still, she says that {14} friendship matters more than {15} money.";
+const GAP=[
+ {a:["an"],fb:"A job after <i>become</i> needs <i>a/an</i>. <i>Engineer</i> starts with a vowel sound."},
+ {a:["the"],fb:"Countries whose names include <i>Kingdom, Republic</i> or <i>States</i>, or are plural, take <i>the</i>."},
+ {a:["an"],fb:"<i>as</i> + a role needs <i>a/an</i> (German: <i>als Austauschschülerin</i>)."},
+ {a:Z,fb:"<i>School</i> as a place where you go to learn takes no article."},
+ {a:Z,fb:"Food in general (uncountable) takes no article – unlike German <i>das englische Essen</i>."},
+ {a:Z,fb:"Meals take no article."},
+ {a:["the"],fb:"Now it's specific food: the food <i>her host mother cooked</i>."},
+ {a:["a"],fb:"For “how often”, English uses <i>a</i>, meaning <i>every</i>."},
+ {a:["the"],fb:"In British English, <i>play</i> + an instrument takes <i>the</i>."},
+ {a:Z,fb:"Months take no article."},
+ {a:["her"],fb:"Body parts take a possessive, not <i>the</i>."},
+ {a:Z,fb:"British English: <i>in hospital</i> when you're a patient."},
+ {a:["a"],fb:"<i>such a</i> + singular countable noun."},
+ {a:Z,fb:"Abstract nouns used in a general sense take no article."},
+ {a:Z,fb:"Uncountable nouns used in a general sense take no article."}
+];
+const ERR=[
+ {w:"the life",ok:["life"],fb:"<i>Life</i> here means life in general. Abstract nouns used generally take no article."},
+ {w:"pilot",ok:["a pilot"],fb:"Jobs need <i>a/an</i>."},
+ {w:"in the week",ok:["a week"],fb:"For “how often”, English uses <i>a</i>, meaning <i>every</i>: <i>three nights a week</i>."},
+ {w:"the Spanish",ans:"Spanish",ok:["spanish"],fb:"Languages take no article."},
+ {w:"the Spain",ans:"Spain",ok:["spain"],fb:"Most country names take no article."},
+ {w:"the bed",ok:["bed"],fb:"<i>in bed</i> (resting or sleeping) takes no article."},
+ {w:"the breakfast",ok:["breakfast"],fb:"Meals take no article."},
+ {w:"a good advice",ok:["some good advice","good advice","a good piece of advice","a piece of good advice","some advice","a piece of advice"],fb:"<i>Advice</i> is uncountable: <i>some advice, a piece of advice</i> – never <i>an advice</i>."},
+ {w:"The most people",ans:"Most people",ok:["most people"],fb:"<i>die meisten</i> = <i>most</i>, with no article."},
+ {w:"On the Saturday",ans:"On Saturday",ok:["on saturday"],fb:"Days take no article."},
+ {w:"the Peter",ans:"Peter",ok:["peter"],fb:"No article before people's names in English, even though Swiss German uses one."},
+ {w:"so a long time",ok:["such a long time"],fb:"<i>so ein</i> = <i>such a</i>."}
+];
+const MAIL=["Hi Emma,",
+ "Greetings from Switzerland! Sorry I haven't written for so long – [0] has been really busy. My dad has a new job: he is now [1], so he's away three nights [2]. I've also started learning [3], because we're going to [4] in the summer.",
+ "Last week I had the flu and stayed in [5] for four days. My mum even brought me [6] on a tray! When I went to the doctor, he gave me [7]: I should spend less time on my phone. [8] in my class are on their phones all day, though!",
+ "[9] I'm going to the cinema with [10] – you met him when you visited. It's [11] since your visit. When are you coming back?",
+ "Love,<br>Nina"];
+const CATS={job:["Jobs (a / an)","Jobs and roles take <i>a/an</i>."],gen:["General ideas (no article)","Abstract nouns and plurals used in a general sense take no article."],inst:["Institutions (no article)","<i>school, prison, hospital, church …</i> used as institutions take no article."],body:["Body parts (my, her …)","Body parts take a possessive, not <i>the</i>."],instr:["Instruments (the)","<i>play</i> + an instrument takes <i>the</i>."],time:["Time (no article)","Days, months, seasons and festivals usually take no article."]};
+const SORT=[["She works as a lawyer.","job","a lawyer"],["Happiness is more important than money.","gen","Happiness … money"],["The children are at school.","inst","at school"],["I've hurt my back.","body","my back"],["He plays the drums.","instr","the drums"],["See you on Friday.","time","on Friday"],["My uncle is an electrician.","job","an electrician"],["Cats are cleverer than dogs.","gen","Cats … dogs"],["He spent two years in prison.","inst","in prison"],["She washed her hair.","body","her hair"],["Can you play the violin?","instr","the violin"],["We met at Christmas.","time","at Christmas"]];
+
+const $=id=>document.getElementById(id);
+const N=s=>s.toLowerCase().replace(/[’‘`´]/g,"'").replace(/ß/g,"ss").replace(/[.,!?;:"“”«»()]/g," ").replace(/\s+/g," ").trim();
+let S,falseClicks;
+const fresh=n=>Array.from({length:n},()=>({tries:0,done:null,last:null}));
+
+function judge(st,ok,el,hint,answer,rule){
+  if(st.done) return;
+  if(ok){st.done="ok";el.className="fb ok";el.innerHTML="<b>Correct!</b> "+rule}
+  else{st.tries++;
+    if(st.tries>=3){st.done="rev";el.className="fb rev";el.innerHTML="<b>Answer: "+answer+"</b> "+rule}
+    else{el.className="fb no";el.innerHTML="<b>Not quite – try "+(st.tries+1)+" of 3.</b> "+hint}}
+  update();
+}
+function tipFor(item,v){for(const [re,t] of (item.tips||[])) if(re.test(v)) return t;return item.fb}
+
+function renderTR(){
+  $("tr").innerHTML=TR.map((t,i)=>`<div class="item" id="tri${i}"><p class="q"><span class="num">${i+1}</span><span>${t.de}</span></p><div class="row"><input id="tr${i}" autocomplete="off" spellcheck="false" aria-label="Translation ${i+1}"><button type="button" data-tr="${i}">Check</button></div><p class="fb" id="trf${i}"></p></div>`).join("");
+}
+function checkTR(i){
+  const st=S.tr[i],inp=$("tr"+i),v=N(inp.value);
+  if(!v||st.done||v===st.last) return; st.last=v;
+  const t=TR[i],ok=t.test(v);
+  judge(st,ok,$("trf"+i),tipFor(t,v),t.ans,t.fb);
+  if(st.done){inp.disabled=true;$("tri"+i).querySelector("button").disabled=true;$("tri"+i).classList.add(st.done==="ok"?"is-ok":"is-rev");if(st.done==="rev")inp.value=t.ans}
+}
+
+function renderGap(){
+  $("gap").innerHTML=GAPTEXT.replace(/\{(\d+)\}/g,(m,n)=>`<span class="gw"><sup>${n}</sup><input id="g${n-1}" autocomplete="off" spellcheck="false" aria-label="Gap ${n}"></span>`);
+  $("gapfb").innerHTML=GAP.map((g,i)=>`<li id="gf${i}" hidden></li>`).join("");
+}
+function checkGap(i){
+  const st=S.gap[i],inp=$("g"+i);let v=N(inp.value);
+  if(!v&&/[-–—]/.test(inp.value)) v="-";
+  if(!v||st.done||v===st.last) return; st.last=v;
+  const g=GAP[i],zero=g.a===Z,ok=g.a.includes(v);
+  let hint=g.fb; if(v==="a"&&g.a[0]==="an") hint="Nearly! Look at the sound at the start of the next word.";
+  const li=$("gf"+i);li.hidden=false;
+  const p=document.createElement("span");
+  judge(st,ok,p,hint,zero?"– (no article)":g.a[0],g.fb);
+  li.className=st.done||"no";li.innerHTML="<b>("+(i+1)+")</b> "+p.innerHTML;
+  inp.className=st.done?"is-"+st.done:"is-no";
+  if(st.done){inp.disabled=true;if(st.done==="rev")inp.value=zero?"–":g.a[0]}
+}
+
+function renderErr(){
+  const word=s=>s.split(/(\s+|<br>)/).map(x=>/^\s*$|^<br>$/.test(x)?x:`<span class="w" tabindex="0">${x}</span>`).join("");
+  $("mail").innerHTML=MAIL.map(p=>"<p>"+p.split(/\[(\d+)\]/).map((x,k)=>k%2?`<span class="w e" tabindex="0" data-e="${x}">${ERR[x].w}</span>`:word(x)).join("")+"</p>").join("");
+  $("fixes").innerHTML="";$("errmsg").textContent="";
+}
+function clickWord(el){
+  if(el.dataset.e===undefined){
+    if(el.classList.contains("nope")) return;
+    falseClicks++;el.classList.add("nope");
+    $("errmsg").textContent="“"+el.textContent.replace(/[.,!?:]/g,"")+"” – nothing wrong here. Keep looking!";update();return;
+  }
+  const i=+el.dataset.e;
+  if(!$("fx"+i)){
+    el.classList.add("found");
+    const d=document.createElement("div");d.className="item fix";d.id="fx"+i;
+    d.innerHTML=`<p class="q">Correct <span class="was">“${ERR[i].w}”</span> to:</p><div class="row"><input id="ei${i}" autocomplete="off" spellcheck="false" aria-label="Correction for ${ERR[i].w}"><button type="button" data-err="${i}">Check</button></div><p class="fb" id="ef${i}"></p>`;
+    $("fixes").appendChild(d);$("errmsg").textContent="Well spotted! Now type the correct version below.";update();
+  }
+  $("ei"+i).focus();
+}
+function checkErr(i){
+  const st=S.err[i],inp=$("ei"+i),v=N(inp.value),e=ERR[i];
+  if(!v||st.done||v===st.last) return;
+  if(v===N(e.w)){$("ef"+i).className="fb no";$("ef"+i).innerHTML="That's the same as in the email. What needs to change?";return}
+  st.last=v;
+  let hint=e.fb; if(i===2&&v==="in a week") hint="Nearly – you don't need <i>in</i>.";
+  judge(st,e.ok.includes(v),$("ef"+i),hint,e.ans||e.ok[0],e.fb);
+  if(st.done){inp.disabled=true;$("fx"+i).querySelector("button").disabled=true;$("fx"+i).classList.add("is-"+st.done);
+    const w=document.querySelector(`[data-e="${i}"]`);if(st.done==="ok")w.classList.add("fixed")}
+}
+
+function renderSort(){
+  $("legend").innerHTML=Object.values(CATS).map(c=>`<span>${c[0]}</span>`).join("");
+  const opts='<option value="">Choose a rule …</option>'+Object.entries(CATS).map(([k,c])=>`<option value="${k}">${c[0]}</option>`).join("");
+  $("sorts").innerHTML=SORT.map((s,i)=>`<div class="item" id="soi${i}"><p class="q"><span class="num">${i+1}</span><span>${s[0]}</span></p><select id="so${i}" aria-label="Rule for sentence ${i+1}">${opts}</select><p class="fb" id="sof${i}"></p></div>`).join("");
+}
+function checkSort(i){
+  const st=S.sort[i],sel=$("so"+i),v=sel.value,s=SORT[i];
+  if(!v||st.done) return;
+  judge(st,v===s[1],$("sof"+i),"Look again at “"+s[2]+"”.",CATS[s[1]][0],CATS[s[1]][1]);
+  if(!st.done) sel.querySelector(`option[value="${v}"]`).disabled=true;
+  else{sel.disabled=true;sel.value=s[1];$("soi"+i).classList.add("is-"+st.done)}
+}
+
+function update(){
+  const K={gap:GAP.length,err:ERR.length,sort:SORT.length,tr:TR.length};
+  let ok=0,rev=0,all=0;
+  for(const k in K){const o=S[k].filter(s=>s.done==="ok").length,r=S[k].filter(s=>s.done==="rev").length;ok+=o;rev+=r;all+=K[k];
+    $("n-"+k).textContent=o+"/"+K[k];$("c-"+k).textContent=o+" / "+K[k]+" correct"}
+  const found=document.querySelectorAll(".w.found").length;
+  $("c-err").textContent=found+" / 12 found · "+S.err.filter(s=>s.done==="ok").length+" corrected";
+  $("total").innerHTML=ok+" <small>/ "+all+" correct</small>";
+  $("m-ok").style.width=(ok/all*100)+"%";$("m-rev").style.width=(rev/all*100)+"%";
+  $("revd").textContent=rev?rev+" revealed":"";
+}
+function start(){
+  S={tr:fresh(TR.length),gap:fresh(GAP.length),err:fresh(ERR.length),sort:fresh(SORT.length)};falseClicks=0;
+  renderTR();renderGap();renderErr();renderSort();update();
+}
+
+document.addEventListener("click",ev=>{
+  const t=ev.target;
+  if(t.dataset.tr!==undefined) checkTR(+t.dataset.tr);
+  else if(t.dataset.err!==undefined) checkErr(+t.dataset.err);
+  else if(t.classList.contains("w")) clickWord(t);
+});
+document.addEventListener("keydown",ev=>{
+  const t=ev.target;if(ev.key!=="Enter"&&!(ev.key===" "&&t.classList.contains("w")))return;
+  if(t.classList.contains("w")){ev.preventDefault();clickWord(t)}
+  else if(/^tr\d+$/.test(t.id)) checkTR(+t.id.slice(2));
+  else if(/^g\d+$/.test(t.id)){checkGap(+t.id.slice(1));const nx=$("g"+(+t.id.slice(1)+1));if(nx&&S.gap[+t.id.slice(1)].done)nx.focus();}
+  else if(/^ei\d+$/.test(t.id)) checkErr(+t.id.slice(2));
+});
+document.addEventListener("change",ev=>{
+  const t=ev.target;
+  if(/^g\d+$/.test(t.id)) checkGap(+t.id.slice(1));
+  else if(/^so\d+$/.test(t.id)) checkSort(+t.id.slice(2));
+});
+const IDS=["gaps","mistakes","sort","translate"],NAMES=["Fill the gaps","Find the mistakes","Sort by rule","Translate"];
+IDS.forEach((id,k)=>{const d=document.createElement("div");d.className="pager";
+  d.innerHTML=(k?`<a href="#${IDS[k-1]}">← ${NAMES[k-1]}</a>`:"")+(k<3?`<a class="nx" href="#${IDS[k+1]}">Next: ${NAMES[k+1]} →</a>`:"");
+  $(id).querySelector(".wrap").appendChild(d)});
+function show(){
+  const id=IDS.includes(location.hash.slice(1))?location.hash.slice(1):IDS[0];
+  IDS.forEach(x=>{$(x).hidden=x!==id});
+  document.querySelectorAll(".nav a").forEach(a=>a.getAttribute("href")==="#"+id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  const m=document.querySelector("main");if(window.scrollY>m.offsetTop-80) window.scrollTo(0,Math.max(0,m.offsetTop-70));
+}
+window.addEventListener("hashchange",show);show();
+let armed=false;
+$("reset").addEventListener("click",()=>{
+  if(!armed){armed=true;$("reset").textContent="Click again to clear everything";setTimeout(()=>{armed=false;$("reset").textContent="Start again"},3000);return}
+  armed=false;$("reset").textContent="Start again";start();
+});
+start();
+}
+</script>
+</body>
+</html>
