@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Determiners: English vs German</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: clear, friendly, focused on the task
+   IDEA a Swiss squared exercise book corrected in red pen
+   PICTURE three German > English lines with the teacher's red-pen article fixes
+   COLOUR white squared paper, near-black ink, red pen #d52b1e, fountain-pen blue, green for correct
+   TYPE Archivo 800 titles + Atkinson Hyperlegible text + Caveat for the pen
+   LAYOUT title across the top, corrected lines in a row below; sticky score bar; one calm exercise column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15181d);--ink:light-dark(#151a22,#eceef2);--mute:light-dark(#5a6270,#a3abb8);--grid:light-dark(#dfe6f0,#232933);--line:light-dark(#d5dbe4,#323a46);--pen:light-dark(#d52b1e,#ff7a6e);--blue:light-dark(#1f4fbf,#8fb0ff);--ok:light-dark(#1a7f4b,#5fd396);--card:light-dark(#ffffff,#1c2027);--tint:light-dark(#f3f6fa,#1f242c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,3.6vw,40px)}
+h2{font-size:clamp(26px,3.4vw,34px)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:900px;margin-inline:auto}
+header.band{padding-block:clamp(18px,2.4vw,30px)}
+.paper{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;border-bottom:3px solid var(--pen)}
+.hero{max-width:1160px;margin-inline:auto}
+.lead{max-width:70ch;margin:8px 0 0;font-size:16px;color:var(--mute)}
+.lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.ln{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 14px 8px;box-shadow:0 2px 0 var(--line)}
+.ln:nth-child(2){transform:rotate(-.6deg)}
+.ln .de{color:var(--mute);font-size:14px;margin:0}
+.ln .en{font-family:Archivo,sans-serif;font-weight:500;font-size:clamp(18px,1.9vw,21px);margin:10px 0 2px;line-height:1.2}
+.ln del{text-decoration:line-through 3px var(--pen);color:var(--mute)}
+.ln ins,.pen{font-family:Caveat,cursive;color:var(--pen);text-decoration:none;font-weight:700}
+.ln ins{display:inline-block;font-size:1.3em;transform:rotate(-5deg) translateY(-.35em);margin-inline:2px}
+.ln .pen{display:block;font-size:18px;line-height:1.1}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
+.bar .in{max-width:1160px;margin-inline:auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.nav{display:flex;gap:6px;overflow-x:auto;flex:1 1 420px}
+.nav a{flex:none;display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;background:var(--tint);color:var(--ink);text-decoration:none;font-size:15px;min-height:40px}
+.nav a[aria-current=page]{background:var(--blue);color:#fff}
+.nav a[aria-current=page] b{color:#fff}
+.nav a:hover:not([aria-current=page]){background:color-mix(in srgb,var(--blue) 14%,var(--tint))}
+.nav b{font-variant-numeric:tabular-nums;color:var(--blue);white-space:nowrap}
+.score{display:flex;align-items:center;gap:12px;flex:0 1 auto}
+.score .big{font-family:Archivo,sans-serif;font-weight:800;font-size:26px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.score .big small{font-size:16px;color:var(--mute);font-weight:500}
+.meter{width:120px;height:10px;border-radius:6px;background:var(--tint);overflow:hidden;display:flex}
+.meter i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.meter i+i{background:var(--pen);opacity:.55}
+.score .rev{font-size:14px;color:var(--mute);white-space:nowrap}
+main{min-height:70vh}
+section[hidden]{display:none}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.pager a{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border-radius:6px;font-weight:700;text-decoration:none;background:var(--tint);color:var(--blue)}
+.pager a.nx{background:var(--blue);color:#fff;margin-left:auto}
+.pager a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ghost.sm{min-height:40px;padding:6px 14px;font-size:15px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.cnt{font-weight:700;color:var(--blue);white-space:nowrap}
+.task{margin:10px 0 22px;max-width:65ch}
+.item{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.item .q{display:flex;gap:10px;font-weight:700;margin:0 0 10px}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row input{flex:1 1 160px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select{background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:9px 11px;min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible,.w:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button{cursor:pointer;border:0;border-radius:6px;background:var(--blue);color:#fff;padding:9px 18px;min-height:44px;font-weight:700}
+button:hover{filter:brightness(1.1)}
+button:disabled,input:disabled,select:disabled{opacity:.65;cursor:default}
+.is-ok input,.is-ok select,input.is-ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,var(--bg))}
+.is-rev input,.is-rev select,input.is-rev{border-color:var(--pen)}
+input.is-no{border-color:var(--pen)}
+.fb{margin:10px 0 0;font-size:16px}
+.fb:empty{display:none}
+.fb.ok b{color:var(--ok)}
+.fb.no b{color:var(--pen)}
+.fb.rev b{color:var(--blue)}
+.text{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:clamp(16px,3vw,28px);line-height:2.3;font-size:17px}
+.gw{white-space:nowrap}
+.gw sup{font-size:12px;color:var(--mute);margin-right:2px}
+.cue{color:var(--pen);font-family:Caveat,cursive;font-weight:700;font-size:1.15em;margin-left:3px}
+.gw input{width:7.5em;min-height:36px;padding:3px 6px;text-align:center}
+.fbl{list-style:none;padding:0;margin:16px 0 0}
+.fbl li{padding:8px 12px;border-left:3px solid var(--line);margin-bottom:6px;background:var(--card);border-radius:0 6px 6px 0}
+.fbl li.ok{border-color:var(--ok)}.fbl li.no{border-color:var(--pen)}.fbl li.rev{border-color:var(--blue)}
+.mail{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.mail .top{padding:12px clamp(16px,3vw,28px);border-bottom:1px solid var(--line);font-size:15px;color:var(--mute);background:color-mix(in srgb,var(--blue) 6%,var(--card))}
+.mail .top b{color:var(--ink)}
+.mail .body{padding:clamp(16px,3vw,28px);line-height:1.9}
+.mail p{margin:0 0 14px}
+.w{cursor:pointer;border-radius:3px}
+.w:hover{background:color-mix(in srgb,var(--blue) 14%,transparent)}
+.w.found{text-decoration:underline wavy var(--pen) 2px;text-underline-offset:4px;color:var(--pen);font-weight:700}
+.w.fixed{color:var(--ok);text-decoration-color:var(--ok)}
+.w.nope{background:color-mix(in srgb,var(--mute) 18%,transparent)}
+.msg{min-height:1.6em;margin:12px 0;font-size:16px;color:var(--mute)}
+.fix .q{font-weight:400}
+.fix .q .was{color:var(--pen);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.legend span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15px}
+.sorts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sorts .item{margin:0}
+.sorts select{width:100%}
+.tools{display:flex;justify-content:flex-end;margin-top:8px}
+.ghost{background:transparent;color:var(--pen);border:1.5px solid var(--pen)}
+footer{border-top:1px solid var(--line);padding:22px max(5vw,16px) 36px;font-size:14px;color:var(--mute)}
+footer .wrap>*{max-width:70ch}
+footer b{color:var(--ink)}
+@media(max-width:760px){.lines{grid-template-columns:minmax(0,1fr);gap:8px}.ln:nth-child(2){transform:none}.sorts{grid-template-columns:minmax(0,1fr)}.meter{width:70px}.score .big{font-size:22px}}
+@media(max-width:600px){.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;flex-basis:100%}.nav a{flex:auto;justify-content:space-between;font-size:14px;padding:6px 10px}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band paper">
+  <div class="hero">
+    <h1>Determiners: where English and German part ways</h1>
+    <p class="lead">German says <i>viel</i> for almost everything. English chooses between <i>much</i>, <i>many</i> and <i>a lot of</i>. Choose an exercise below. You get three tries for each answer.</p>
+    <div class="lines" aria-label="Examples">
+      <div class="ln"><p class="de">Ich habe viel Geld ausgegeben.</p><p class="en">I spent <del>much</del> <ins>a lot of</ins> money.</p><span class="pen">affirmative → a lot of</span></div>
+      <div class="ln"><p class="de">Es gab kaum Boote.</p><p class="en">There were hardly <ins>any</ins> boats.</p><span class="pen">kaum → hardly any</span></div>
+      <div class="ln"><p class="de">Viele meiner Freunde …</p><p class="en">Many <ins>of</ins> my friends …</p><span class="pen">before my / the → of</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="in">
+    <nav class="nav" aria-label="Exercises">
+      <a href="#gaps">1 Fill the gaps <b id="n-gap"></b></a>
+      <a href="#mistakes">2 Find the mistakes <b id="n-err"></b></a>
+      <a href="#sort">3 Sort by rule <b id="n-sort"></b></a>
+      <a href="#translate">4 Translate <b id="n-tr"></b></a>
+    </nav>
+    <div class="score" aria-live="polite">
+      <span class="big" id="total"></span>
+      <span class="meter" aria-hidden="true"><i id="m-ok"></i><i id="m-rev"></i></span>
+      <span class="rev" id="revd"></span>
+      <button class="ghost sm" id="reset" type="button">Start again</button>
+    </div>
+  </div>
+</div>
+
+<main>
+<section class="band" id="gaps"><div class="wrap">
+  <div class="head"><h2>Exercise 1: Fill the gaps</h2><span class="cnt" id="c-gap"></span></div>
+  <p class="task">Write the English for the German word in brackets. Some gaps need more than one word. Press Enter or move to the next gap to check.</p>
+  <div class="legend"><span>some</span><span>any</span><span>no</span><span>none</span><span>much</span><span>many</span><span>a lot of</span><span>few</span><span>a few</span><span>little</span><span>a little</span><span>several</span><span>all</span><span>almost</span><span>hardly any</span><span>far too …</span><span>… of</span></div>
+  <div class="text" id="gap"></div>
+  <ol class="fbl" id="gapfb"></ol>
+</div></section>
+<section class="band" id="mistakes"><div class="wrap">
+  <div class="head"><h2>Exercise 2: Find the mistakes</h2><span class="cnt" id="c-err"></span></div>
+  <p class="task">Jonas from Zurich wrote this blog post. It has <b>12 mistakes</b> with determiners (<i>some, any, much, many, few …</i>). Click on a mistake, then type the correct version. You can type just the corrected determiner or the whole phrase.</p>
+  <div class="mail">
+    <div class="top"><b>Jonas's blog</b> · My week without a phone</div>
+    <div class="body" id="mail"></div>
+  </div>
+  <p class="msg" id="errmsg" aria-live="polite"></p>
+  <div id="fixes"></div>
+</div></section>
+<section class="band" id="sort"><div class="wrap">
+  <div class="head"><h2>Exercise 3: Sort by rule</h2><span class="cnt" id="c-sort"></span></div>
+  <p class="task">Which rule explains the determiner in each sentence? Choose a category.</p>
+  <div class="legend" id="legend"></div>
+  <div class="sorts" id="sorts"></div>
+</div></section>
+<section class="band" id="translate"><div class="wrap">
+  <div class="head"><h2>Exercise 4: Translate into English</h2><span class="cnt" id="c-tr"></span></div>
+  <p class="task">Translate each sentence. Pay special attention to the determiners. Press <b>Check</b> or Enter.</p>
+  <div id="tr"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><b>How this exercise was made</b><br>
+  Mr Churchman and Claude (an AI assistant made by Anthropic) wrote this together in December 2026. The grammar comes from our coursebook (3.2 Determiners) – I chose the points and set the tasks; Claude wrote the sentences and texts and built this page; I changed what needed changing and checked every answer myself. If the page marks your answer wrong and you think you are right, tell me – that is my mistake, not the computer's.</p>
+</div></footer>
+
+<script>
+{
+const TR=[
+ {de:"Es gab kaum Boote auf dem See.",ans:"There were hardly any boats on the lake.",core:"there were (?:hardly|scarcely) any boats on the lake|there were almost no boats on the lake|hardly any boats were on the lake",tips:[[/hardly boats|hardly no|barely boats|scarcely boats/,"<i>kaum</i> + noun = <i>hardly any</i> + noun."]],fb:"<i>kaum</i> + noun = <i>hardly any</i> + noun."},
+ {de:"Wir haben kein Brot mehr.",ans:"We've got no bread left.",core:"we(?: have|'ve)?(?: got)? (?:no more bread|no bread left)|we(?: haven't| have not|'ve not) got (?:any more bread|any bread left)|we(?: haven't| have not) (?:any more bread|any bread left)|we(?: don't| do not) have (?:any more bread|any bread left)|there(?:'s| is) (?:no more bread|no bread left)|there(?: isn't| is not) (?:any more bread|any bread left)",tips:[[/(?:n't|not) (?:got |have )?no /,"English has only one negative: <i>not … any</i> or <i>no</i> – never both."],[/(?:n't|not) (?:got |have )?(?:more )?bread/,"After <i>not</i>, use <i>any</i>."],[/no bread more|any bread more/,"Word order: <i>no more bread</i> or <i>no bread left</i>."],[/^(?:we have|we've got|we got|there's|there is) no bread$|^we(?: haven't| don't have) any bread$/,"Almost! Don't forget <i>mehr</i>: <i>left</i> or <i>more</i>."]],fb:"<i>kein … mehr</i> = <i>no … left / no more …</i>, or <i>not … any more</i>."},
+ {de:"Ich habe viel Geld ausgegeben.",ans:"I spent a lot of money.",core:"i(?: have|'ve)? spent (?:a lot of|lots of|loads of) money",tips:[[/much money/,"In affirmative sentences, <i>a lot of</i> sounds more natural than <i>much</i>."],[/many money/,"<i>Money</i> is uncountable: not <i>many</i>."]],fb:"In affirmative sentences, use <i>a lot of</i>. <i>Much</i> is for negatives and questions."},
+ {de:"Wir haben nicht viel Zeit.",ans:"We haven't got much time.",core:"we(?: haven't| have not|'ve not) got (?:much|a lot of|lots of) time|we(?: don't| do not) have (?:much|a lot of|lots of) time|we(?: haven't| have not) much time|there(?: isn't| is not) much time",tips:[[/many time/,"<i>Time</i> is uncountable here: <i>much</i>, not <i>many</i>."],[/have no much|not have much/,"Check the negative: <i>We haven't got …</i> or <i>We don't have …</i>"]],fb:"In negatives, use <i>much</i> with uncountable nouns."},
+ {de:"Wie viele Leute kommen?",ans:"How many people are coming?",core:"how many people (?:are coming|will come|will be coming|are going to come)",tips:[[/how much people/,"<i>People</i> is countable (plural): <i>how many</i>."],[/people come$/,"For an arrangement in the future, use <i>are coming</i>."]],fb:"<i>wie viele</i> + countable noun = <i>how many</i>."},
+ {de:"Viele meiner Freunde wohnen in Zürich.",ans:"Many of my friends live in Zurich.",core:"(?:many|a lot|lots) of my friends live in z(?:ü|u|ue)rich",tips:[[/many my|a lot my|lots my/,"Before <i>my, the, these …</i> you need <i>of</i>: <i>many of my friends</i>."]],fb:"Before another determiner (<i>my, the …</i>), use <i>many of</i>."},
+ {de:"Keiner der Schüler hat die Hausaufgaben gemacht.",ans:"None of the students did their homework.",core:"(?:none|not one) of the (?:students|pupils) (?:did|has done|have done|had done) (?:their|the|his or her) homework",note:[/ the homework$/,"Even more natural: <i>their homework</i> – English likes possessives here."],tips:[[/no one of|nobody of|no of|none students|no students|^no /,"<i>keiner der …</i> = <i>none of the …</i>"],[/homeworks/,"<i>Homework</i> is uncountable: no -s."],[/made (?:their|the) homework/,"Careful: we <i>do</i> homework."]],fb:"<i>keiner der …</i> = <i>none of the …</i>"},
+ {de:"Die meisten Schüler in meiner Klasse haben einen Nebenjob.",ans:"Most students in my class have a part-time job.",core:"most (?:students|pupils|kids|of the (?:students|pupils)) in my class (?:have|have got|'ve got) (?:a part-time job|part-time jobs|a weekend job|weekend jobs|a job on the side)",tips:[[/the most/,"<i>die meisten</i> = <i>most</i>, with no <i>the</i>. <i>The most</i> is for superlatives: <i>the most expensive</i>."],[/most of (?:students|pupils)/,"No <i>of</i> without another determiner: <i>most students</i> (or <i>most of the students</i>)."],[/side job|nebenjob|second job/,"Check the word for <i>Nebenjob</i>: a <i>part-time job</i>."]],fb:"<i>die meisten</i> + noun = <i>most</i> + noun, with no article."},
+ {de:"Alle Kinder mögen Ferien.",ans:"All children like holidays.",core:"all (?:children|kids) (?:like|love) (?:the )?holidays",tips:[[/all of (?:children|kids)/,"No <i>of</i> before a noun without another determiner: <i>all children</i>."],[/all the (?:children|kids)/,"<i>All the children</i> means a particular group. Here we mean children in general."],[/vacation/,"That's American English. In British English: <i>holidays</i>."]],fb:"Before a noun with no other determiner, we don't use <i>of</i>: <i>all children</i>."},
+ {de:"Wenige Leute wissen das.",ans:"Few people know that.",core:"(?:very )?few people know (?:that|this|it)|not many people know (?:that|this|it)",tips:[[/^a few/,"<i>A few</i> is positive (some). <i>Wenige</i> means not many: <i>few</i>, without <i>a</i>."],[/little people/,"<i>People</i> is countable: <i>few</i>, not <i>little</i>."]],fb:"<i>few</i> (without <i>a</i>) = not many / not enough."},
+ {de:"Ein paar Freunde haben mir geholfen.",ans:"A few friends helped me.",core:"(?:a few|a couple of|some) friends (?:helped|have helped) me",tips:[[/^few friends/,"<i>Ein paar</i> = <i>a few</i>. Without <i>a</i>, <i>few</i> means not enough."],[/a little friends|a pair of/,"<i>Ein paar</i> = <i>a few</i> (countable)."]],fb:"<i>ein paar</i> = <i>a few</i>: a small number."},
+ {de:"Ich spreche ein bisschen Italienisch.",ans:"I speak a little Italian.",core:"i (?:can )?speak (?:a little|a bit of|a little bit of|some) italian|i (?:can )?speak italian a (?:little|bit)",tips:[[/speak little italian/,"Without <i>a</i>, <i>little</i> means hardly any. <i>Ein bisschen</i> = <i>a little</i>."],[/a few italian/,"A language is uncountable: <i>a little</i>, not <i>a few</i>."]],fb:"<i>ein bisschen</i> + uncountable = <i>a little</i>."},
+ {de:"Es waren viel zu viele Leute im Zug.",ans:"There were far too many people on the train.",core:"there were far too many people (?:on|in) the train",tips:[[/much too many|very too many/,"Before <i>many</i>, use <i>far too</i>, not <i>much too</i>."],[/too much people/,"<i>People</i> is countable: <i>too many</i>."],[/there were too many/,"Nearly! <i>viel zu</i> is stronger: <i>far too</i>."]],fb:"<i>viel zu viele</i> = <i>far too many</i>."},
+ {de:"Er trinkt viel zu viel Kaffee.",ans:"He drinks far too much coffee.",core:"he drinks (?:far|much) too much coffee",tips:[[/too many coffee/,"<i>Coffee</i> is uncountable: <i>too much</i>."],[/drinks too much coffee/,"Nearly! <i>viel zu</i> is stronger: <i>far too</i>."]],fb:"<i>viel zu viel</i> = <i>far too much</i>."},
+ {de:"Ich habe mehrere Fehler gemacht.",ans:"I made several mistakes.",core:"i(?: have|'ve)? made several (?:mistakes|errors)",tips:[[/more mistakes|more errors/,"False friend! <i>mehrere</i> = <i>several</i>, not <i>more</i>."],[/multiple/,"<i>Multiple</i> is possible, but practise the word from the book: <i>several</i>."],[/did several/,"We <i>make</i> mistakes."]],fb:"<i>mehrere</i> = <i>several</i>: more than two but not many."},
+ {de:"Möchtest du etwas Kuchen?",ans:"Would you like some cake?",core:"would you like (?:some|a piece of|a slice of) cake|do you want (?:some|a piece of|a slice of) cake",tips:[[/any cake/,"In offers, English uses <i>some</i> – even in a question."],[/something/,"<i>etwas</i> here = <i>some</i>."]],fb:"In offers, use <i>some</i>, even though it's a question."}
+];
+TR.forEach(x=>{
+  const re=new RegExp(x.t?`^(?:(?:${x.t}) )?(?:${x.core})(?: (?:${x.t}))?$`:`^(?:${x.core})$`),cnt=x.t&&new RegExp(`\\b(?:${x.t})\\b`,"g");
+  x.test=v=>re.test(v)&&(!x.t||(v.match(cnt)||[]).length===1);
+});
+const Z=[];
+const GAPTEXT="Last Saturday our class helped to clean up the shore of Lake Zurich. At eight o'clock there were {1} (kaum) people at the meeting point because it was raining. But by nine, {2} (viele) volunteers had arrived. Mrs Keller, our teacher, said: “We haven't got {3} (viel) time, so let's start!” We found {4} (mehrere) plastic bottles in the reeds and {5} (viel) rubbish near the benches. “How {6} (viele) of you have ever picked up someone else's rubbish?” asked Mrs Keller. {7} (fast keiner) of us put our hands up. “{8} (wenige) people clean up after a picnic,” she said. “They think it's someone else's job.” At eleven, Luca opened his flask: “Would anyone like {9} (etwas) tea? There's only {10} (ein bisschen) left, but it's hot!” By lunchtime we had collected {11} (viel zu viele) bags of rubbish. {12} (ein paar) walkers stopped to thank us. “{13} (alles) plastic is dangerous for fish and birds,” Mrs Keller reminded us. {14} (viele von) my friends want to come again next month. I've got {15} (keine) plans for that Saturday, so I'll be there too.";
+const GAP=[
+ {a:["hardly any","scarcely any"],tips:[["hardly","Nearly! <i>kaum</i> + noun needs one more word."]],fb:"<i>kaum</i> + noun = <i>hardly any</i> + noun."},
+ {a:["a lot of","lots of","many"],tips:[["much","<i>Volunteers</i> is countable – and this is an affirmative sentence."],["a lot","Nearly! Before a noun, <i>a lot</i> needs one more word."],["alot of","Check the spelling: two words."],["lots","Nearly! Before a noun, <i>lots</i> needs one more word."]],fb:"In affirmative sentences, <i>a lot of</i> is the safe choice. <i>Many</i> is also possible."},
+ {a:["much","a lot of","lots of"],tips:[["many","<i>Time</i> is uncountable here."]],fb:"In negatives, use <i>much</i> with uncountable nouns."},
+ {a:["several"],tips:[["more","False friend! <i>mehrere</i> is not <i>more</i>."]],fb:"<i>mehrere</i> = <i>several</i>."},
+ {a:["a lot of","lots of"],tips:[["much","This is an affirmative sentence. <i>Much</i> belongs in negatives and questions."],["many","<i>Rubbish</i> is uncountable."]],fb:"Affirmative sentence + uncountable noun: <i>a lot of</i>."},
+ {a:["many"],tips:[["much","<i>You</i> are people – countable."],["many of","Look: <i>of</i> is already in the text."]],fb:"<i>how many</i> + countable; <i>many of</i> before pronouns."},
+ {a:["almost none"],tips:[["almost no","Before <i>of</i>, use <i>none</i>, not <i>no</i>."],["none","Nearly! Don't forget <i>fast</i>."],["almost none of","Look: <i>of</i> is already in the text."]],fb:"<i>(Almost) none of</i> = (fast) keiner von."},
+ {a:["few","very few"],tips:[["a few","<i>A few</i> is positive. Here it means not many / not enough."],["little","<i>People</i> is countable."]],fb:"<i>few</i> (without <i>a</i>) = not many, not enough."},
+ {a:["some"],tips:[["any","This is an offer. In offers, English uses <i>some</i>."]],fb:"In offers, use <i>some</i>, even in a question."},
+ {a:["a little","a bit"],tips:[["little","Without <i>a</i>, <i>little</i> means not enough."],["a few","<i>Tea</i> is uncountable."]],fb:"<i>ein bisschen</i> + uncountable = <i>a little</i>."},
+ {a:["far too many"],tips:[["much too many","Before <i>many</i>, use <i>far too</i>."],["too many","Nearly! <i>viel zu</i> is stronger."],["far too much","<i>Bags</i> are countable."]],fb:"<i>viel zu viele</i> = <i>far too many</i>."},
+ {a:["a few","a couple of","some"],tips:[["few","<i>Ein paar</i> is positive: you need <i>a</i>."]],fb:"<i>ein paar</i> = <i>a few</i>."},
+ {a:["all"],tips:[["all of","No <i>of</i> before a noun without another determiner."],["all the","<i>All the plastic</i> means particular plastic. Here we mean plastic in general."]],fb:"<i>All</i> + noun with no other determiner: no <i>of</i>."},
+ {a:["many of","a lot of","lots of"],tips:[["many","Before <i>my</i>, you need one more word."]],fb:"Before <i>my, the …</i>, use <i>many of</i>."},
+ {a:["no"],tips:[["none","<i>None</i> needs <i>of</i> (<i>none of my plans</i>). Here there's no other determiner."],["any","With an affirmative verb (<i>I've got</i>), use <i>no</i>."],["not","<i>Not</i> goes with the verb. Before a noun: <i>no</i>."]],fb:"Before a noun with no other determiner: <i>no</i>."}
+];
+const ERR=[
+ {w:"The most students",ans:"Most students",ok:["most students","most","most of the students","most of the"],fb:"<i>die meisten</i> = <i>most</i>, with no <i>the</i>. <i>The most</i> is for superlatives: <i>the most expensive</i>."},
+ {w:"much too many",ans:"far too many",ok:["far too many","far"],fb:"To make <i>too many</i> stronger, use <i>far</i>: <i>far too many</i>."},
+ {w:"hardly time",ans:"hardly any time",ok:["hardly any time","hardly any"],fb:"<i>kaum</i> + noun = <i>hardly any</i> + noun."},
+ {w:"much homework",ans:"a lot of homework",ok:["a lot of homework","lots of homework","a lot of","lots of"],fb:"In affirmative sentences, use <i>a lot of</i> rather than <i>much</i>."},
+ {w:"a lot of informations",ans:"a lot of information",ok:["a lot of information","lots of information","information"],fb:"<i>Information</i> is uncountable: no -s."},
+ {w:"few friends",ans:"a few friends",ok:["a few friends","some friends","a couple of friends","a few","some","a couple of"],fb:"Without <i>a</i>, <i>few</i> means not enough – that doesn't fit with <i>luckily</i>."},
+ {w:"Many my classmates",ans:"Many of my classmates",ok:["many of my classmates","a lot of my classmates","lots of my classmates","many of","many of my","a lot of","a lot of my","lots of","lots of my"],fb:"Before <i>my</i>, use <i>of</i>: <i>many of my classmates</i>."},
+ {w:"none plans",ans:"no plans",ok:["no plans","no"],fb:"With no other determiner, use <i>no</i>. <i>None</i> needs <i>of</i>: <i>none of my plans</i>."},
+ {w:"Much people",ans:"Many people",ok:["many people","a lot of people","lots of people","many","a lot of","lots of"],fb:"<i>People</i> is countable (plural): <i>many</i> or <i>a lot of</i> – never <i>much</i>."},
+ {w:"some problems",ans:"any problems",ok:["any problems","any"],fb:"In negative sentences, use <i>any</i>."},
+ {w:"all of teenagers",ans:"all teenagers",ok:["all teenagers","all"],fb:"Before a noun with no other determiner, don't use <i>of</i>: <i>all teenagers</i>."},
+ {w:"any tips",ans:"some tips",ok:["some tips","some"],fb:"In offers, use <i>some</i> – even in a question."}
+];
+const MAIL=["Last week I tried an experiment: seven days without my phone. [0] in my class said I wouldn't survive a single day. I usually get [1] messages – sometimes over two hundred a day!",
+ "On Monday I had [2] to miss my phone because I had [3]. But on Tuesday evening I felt bored, and I realised that I get [4] from my phone: news, weather, train times …",
+ "Luckily, [5] came round on Wednesday and we played cards. [6] couldn't believe I was really doing it. On Thursday I had [7], so I went for a long walk along the Limmat. [8] were swimming, even though it was cold!",
+ "Was it hard? Not really – I didn't have [9] at all. I think [10] should try it once. Would you like [11] for your own phone-free week? Just ask!",
+ "Jonas"];
+const CATS={any:["any (negatives & questions)","We use <i>any</i> in negatives and questions."],some:["some (affirmatives & offers)","We use <i>some</i> in affirmative sentences and offers."],ne:["few / little (not enough)","Without <i>a</i>, <i>few</i> and <i>little</i> mean ‘not enough’."],sm:["a few / a little (a small number)","<i>A few</i> and <i>a little</i> mean ‘a small number / amount’."],of:["… of + the / my / us","We use <i>of</i> after <i>many, none, all …</i> before another determiner or a pronoun."],noof:["no of (no other determiner)","Before a noun with no other determiner, we don't use <i>of</i>: <i>all fish, no plans</i>."]};
+const SORT=[["There weren't any buses after midnight.","any","any buses"],["Would you like some help?","some","some help"],["Sadly, few people came to the concert.","ne","few people"],["I've got a few friends in Geneva.","sm","a few friends"],["Many of my classmates take the train.","of","Many of my"],["All plants need water.","noof","All plants"],["Have you got any brothers or sisters?","any","any brothers"],["I bought some apples at the market.","some","some apples"],["Hurry up – we've got little time left.","ne","little time"],["Could I have a little sugar, please?","sm","a little sugar"],["None of us knew the answer.","of","None of us"],["We've got no milk left.","noof","no milk"]];
+
+const $=id=>document.getElementById(id);
+const N=s=>s.toLowerCase().replace(/[’‘`´]/g,"'").replace(/ß/g,"ss").replace(/[.,!?;:"“”«»()]/g," ").replace(/\s+/g," ").trim();
+let S,falseClicks;
+const fresh=n=>Array.from({length:n},()=>({tries:0,done:null,last:null}));
+
+function judge(st,ok,el,hint,answer,rule){
+  if(st.done) return;
+  if(ok){st.done="ok";el.className="fb ok";el.innerHTML="<b>Correct!</b> "+rule}
+  else{st.tries++;
+    if(st.tries>=3){st.done="rev";el.className="fb rev";el.innerHTML="<b>Answer: "+answer+"</b> "+rule}
+    else{el.className="fb no";el.innerHTML="<b>Not quite – try "+(st.tries+1)+" of 3.</b> "+hint}}
+  update();
+}
+function tipFor(item,v){for(const [re,t] of (item.tips||[])) if(re.test(v)) return t;return item.fb}
+
+function renderTR(){
+  $("tr").innerHTML=TR.map((t,i)=>`<div class="item" id="tri${i}"><p class="q"><span class="num">${i+1}</span><span>${t.de}</span></p><div class="row"><input id="tr${i}" autocomplete="off" spellcheck="false" aria-label="Translation ${i+1}"><button type="button" data-tr="${i}">Check</button></div><p class="fb" id="trf${i}"></p></div>`).join("");
+}
+function checkTR(i){
+  const st=S.tr[i],inp=$("tr"+i),v=N(inp.value);
+  if(!v||st.done||v===st.last) return; st.last=v;
+  const t=TR[i],ok=t.test(v);
+  judge(st,ok,$("trf"+i),tipFor(t,v),t.ans,t.fb+(ok&&t.note&&t.note[0].test(v)?" "+t.note[1]:""));
+  if(st.done){inp.disabled=true;$("tri"+i).querySelector("button").disabled=true;$("tri"+i).classList.add(st.done==="ok"?"is-ok":"is-rev");if(st.done==="rev")inp.value=t.ans}
+}
+
+function renderGap(){
+  $("gap").innerHTML=GAPTEXT.replace(/\{(\d+)\} \(([^)]+)\)/g,(m,n,c)=>`<span class="gw"><sup>${n}</sup><input id="g${n-1}" autocomplete="off" spellcheck="false" aria-label="Gap ${n} (${c})"><span class="cue">(${c})</span></span>`);
+  $("gapfb").innerHTML=GAP.map((g,i)=>`<li id="gf${i}" hidden></li>`).join("");
+}
+function checkGap(i){
+  const st=S.gap[i],inp=$("g"+i),v=N(inp.value);
+  if(!v||st.done||v===st.last) return; st.last=v;
+  const g=GAP[i],ok=g.a.includes(v),tp=(g.tips||[]).find(t=>t[0]===v);
+  const li=$("gf"+i);li.hidden=false;
+  const p=document.createElement("span");
+  judge(st,ok,p,tp?tp[1]:g.fb,g.a[0],g.fb);
+  li.className=st.done||"no";li.innerHTML="<b>("+(i+1)+")</b> "+p.innerHTML;
+  inp.className=st.done?"is-"+st.done:"is-no";
+  if(st.done){inp.disabled=true;if(st.done==="rev")inp.value=g.a[0]}
+}
+
+function renderErr(){
+  const word=s=>s.split(/(\s+|<br>)/).map(x=>/^\s*$|^<br>$/.test(x)?x:`<span class="w" tabindex="0">${x}</span>`).join("");
+  $("mail").innerHTML=MAIL.map(p=>"<p>"+p.split(/\[(\d+)\]/).map((x,k)=>k%2?`<span class="w e" tabindex="0" data-e="${x}">${ERR[x].w}</span>`:word(x)).join("")+"</p>").join("");
+  $("fixes").innerHTML="";$("errmsg").textContent="";
+}
+function clickWord(el){
+  if(el.dataset.e===undefined){
+    if(el.classList.contains("nope")) return;
+    falseClicks++;el.classList.add("nope");
+    $("errmsg").textContent="“"+el.textContent.replace(/[.,!?:]/g,"")+"” – nothing wrong here. Keep looking!";update();return;
+  }
+  const i=+el.dataset.e;
+  if(!$("fx"+i)){
+    el.classList.add("found");
+    const d=document.createElement("div");d.className="item fix";d.id="fx"+i;
+    d.innerHTML=`<p class="q">Correct <span class="was">“${ERR[i].w}”</span> to:</p><div class="row"><input id="ei${i}" autocomplete="off" spellcheck="false" aria-label="Correction for ${ERR[i].w}"><button type="button" data-err="${i}">Check</button></div><p class="fb" id="ef${i}"></p>`;
+    $("fixes").appendChild(d);$("errmsg").textContent="Well spotted! Now type the correct version below.";update();
+  }
+  $("ei"+i).focus();
+}
+function checkErr(i){
+  const st=S.err[i],inp=$("ei"+i),v=N(inp.value),e=ERR[i];
+  if(!v||st.done||v===st.last) return;
+  if(v===N(e.w)){$("ef"+i).className="fb no";$("ef"+i).innerHTML="That's the same as in the email. What needs to change?";return}
+  st.last=v;
+  let hint=e.fb;
+  judge(st,e.ok.includes(v),$("ef"+i),hint,e.ans||e.ok[0],e.fb);
+  if(st.done){inp.disabled=true;$("fx"+i).querySelector("button").disabled=true;$("fx"+i).classList.add("is-"+st.done);
+    const w=document.querySelector(`[data-e="${i}"]`);if(st.done==="ok")w.classList.add("fixed")}
+}
+
+function renderSort(){
+  $("legend").innerHTML=Object.values(CATS).map(c=>`<span>${c[0]}</span>`).join("");
+  const opts='<option value="">Choose a rule …</option>'+Object.entries(CATS).map(([k,c])=>`<option value="${k}">${c[0]}</option>`).join("");
+  $("sorts").innerHTML=SORT.map((s,i)=>`<div class="item" id="soi${i}"><p class="q"><span class="num">${i+1}</span><span>${s[0]}</span></p><select id="so${i}" aria-label="Rule for sentence ${i+1}">${opts}</select><p class="fb" id="sof${i}"></p></div>`).join("");
+}
+function checkSort(i){
+  const st=S.sort[i],sel=$("so"+i),v=sel.value,s=SORT[i];
+  if(!v||st.done) return;
+  judge(st,v===s[1],$("sof"+i),"Look again at “"+s[2]+"”.",CATS[s[1]][0],CATS[s[1]][1]);
+  if(!st.done) sel.querySelector(`option[value="${v}"]`).disabled=true;
+  else{sel.disabled=true;sel.value=s[1];$("soi"+i).classList.add("is-"+st.done)}
+}
+
+function update(){
+  const K={gap:GAP.length,err:ERR.length,sort:SORT.length,tr:TR.length};
+  let ok=0,rev=0,all=0;
+  for(const k in K){const o=S[k].filter(s=>s.done==="ok").length,r=S[k].filter(s=>s.done==="rev").length;ok+=o;rev+=r;all+=K[k];
+    $("n-"+k).textContent=o+"/"+K[k];$("c-"+k).textContent=o+" / "+K[k]+" correct"}
+  const found=document.querySelectorAll(".w.found").length;
+  $("c-err").textContent=found+" / 12 found · "+S.err.filter(s=>s.done==="ok").length+" corrected";
+  $("total").innerHTML=ok+" <small>/ "+all+" correct</small>";
+  $("m-ok").style.width=(ok/all*100)+"%";$("m-rev").style.width=(rev/all*100)+"%";
+  $("revd").textContent=rev?rev+" revealed":"";
+}
+function start(){
+  S={tr:fresh(TR.length),gap:fresh(GAP.length),err:fresh(ERR.length),sort:fresh(SORT.length)};falseClicks=0;
+  renderTR();renderGap();renderErr();renderSort();update();
+}
+
+document.addEventListener("click",ev=>{
+  const t=ev.target;
+  if(t.dataset.tr!==undefined) checkTR(+t.dataset.tr);
+  else if(t.dataset.err!==undefined) checkErr(+t.dataset.err);
+  else if(t.classList.contains("w")) clickWord(t);
+});
+document.addEventListener("keydown",ev=>{
+  const t=ev.target;if(ev.key!=="Enter"&&!(ev.key===" "&&t.classList.contains("w")))return;
+  if(t.classList.contains("w")){ev.preventDefault();clickWord(t)}
+  else if(/^tr\d+$/.test(t.id)) checkTR(+t.id.slice(2));
+  else if(/^g\d+$/.test(t.id)){checkGap(+t.id.slice(1));const nx=$("g"+(+t.id.slice(1)+1));if(nx&&S.gap[+t.id.slice(1)].done)nx.focus();}
+  else if(/^ei\d+$/.test(t.id)) checkErr(+t.id.slice(2));
+});
+document.addEventListener("change",ev=>{
+  const t=ev.target;
+  if(/^g\d+$/.test(t.id)) checkGap(+t.id.slice(1));
+  else if(/^so\d+$/.test(t.id)) checkSort(+t.id.slice(2));
+});
+const IDS=["gaps","mistakes","sort","translate"],NAMES=["Fill the gaps","Find the mistakes","Sort by rule","Translate"];
+IDS.forEach((id,k)=>{const d=document.createElement("div");d.className="pager";
+  d.innerHTML=(k?`<a href="#${IDS[k-1]}">← ${NAMES[k-1]}</a>`:"")+(k<3?`<a class="nx" href="#${IDS[k+1]}">Next: ${NAMES[k+1]} →</a>`:"");
+  $(id).querySelector(".wrap").appendChild(d)});
+function show(){
+  const id=IDS.includes(location.hash.slice(1))?location.hash.slice(1):IDS[0];
+  IDS.forEach(x=>{$(x).hidden=x!==id});
+  document.querySelectorAll(".nav a").forEach(a=>a.getAttribute("href")==="#"+id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  const m=document.querySelector("main");if(window.scrollY>m.offsetTop-80) window.scrollTo(0,Math.max(0,m.offsetTop-70));
+}
+window.addEventListener("hashchange",show);show();
+let armed=false;
+$("reset").addEventListener("click",()=>{
+  if(!armed){armed=true;$("reset").textContent="Click again to clear everything";setTimeout(()=>{armed=false;$("reset").textContent="Start again"},3000);return}
+  armed=false;$("reset").textContent="Start again";start();
+});
+start();
+}
+</script>
+</body>
+</html>
