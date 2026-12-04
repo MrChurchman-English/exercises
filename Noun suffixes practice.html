@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noun suffixes – practice</title>
+<style>
+  :root {
+    --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --bg: #f7f7f5; --card: #ffffff;
+    --accent: #1f3864; --accent-soft: #e8eef7; --ok: #157347; --ok-soft: #e6f4ec; --bad: #b42318; --bad-soft: #fdecea;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 28px 18px 40px; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; color: var(--accent); }
+  .sub { color: var(--muted); margin: 0 0 22px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 2px solid var(--line); margin-bottom: 20px; }
+  .tab { border: none; background: none; padding: 10px 14px; font: inherit; font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+  .tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .task { background: var(--accent-soft); border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; }
+  .task h2 { margin: 0 0 4px; font-size: 1.15rem; }
+  .task p { margin: 0; }
+  ol.items { list-style: none; padding: 0; margin: 0; counter-reset: n; }
+  ol.items > li { counter-increment: n; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px 12px 48px; margin-bottom: 10px; position: relative; }
+  ol.items > li::before { content: counter(n); position: absolute; left: 14px; top: 12px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .8rem; font-weight: 700; display: grid; place-items: center; }
+  li.ok { border-color: var(--ok); background: var(--ok-soft); }
+  li.bad { border-color: var(--bad); background: var(--bad-soft); }
+  .base { font-weight: 700; font-size: 1.05rem; }
+  .cls { color: var(--muted); font-size: .9rem; margin-left: 6px; }
+  .choices { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .choice { font: inherit; font-weight: 600; padding: 6px 16px; border-radius: 20px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .choice:hover:not(:disabled) { background: var(--accent-soft); }
+  .choice:disabled { cursor: default; opacity: .55; }
+  .choice.picked-ok { background: var(--ok); border-color: var(--ok); color: #fff; opacity: 1; }
+  .choice.picked-bad { background: var(--bad); border-color: var(--bad); color: #fff; opacity: 1; }
+  .choice.show-ok { border-color: var(--ok); color: var(--ok); opacity: 1; }
+  .cap { font-variant: small-caps; font-weight: 700; letter-spacing: .03em; color: var(--accent); white-space: nowrap; }
+  .wrong { text-decoration: underline wavy var(--bad); text-underline-offset: 3px; font-weight: 600; }
+  input.gap { font: inherit; padding: 3px 8px; border: none; border-bottom: 2px solid var(--accent); background: #fff; width: 10.5em; max-width: 100%; border-radius: 3px 3px 0 0; }
+  input.gap:focus { outline: 2px solid var(--accent-soft); }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+  .fb { margin-top: 6px; font-size: .93rem; }
+  .fb:empty { display: none; }
+  li.ok .fb { color: var(--ok); }
+  li.bad .fb { color: var(--bad); }
+  .fb .expl { color: var(--ink); }
+  .bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+  .btn { font: inherit; font-weight: 600; padding: 9px 18px; border-radius: 6px; border: 1.5px solid var(--accent); cursor: pointer; background: var(--accent); color: #fff; }
+  .btn.ghost { background: #fff; color: var(--accent); }
+  .score { font-weight: 700; color: var(--accent); }
+  footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid var(--line); font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .75rem; color: var(--muted); }
+  footer strong { font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Noun suffixes</h1>
+  <p class="sub">-ness · -ity · -ance/-ence · -ment · -tion/-ation/-sion · -er/-or · -ee · -ship · -hood</p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-tab="1">1 · Choose the ending</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="2">2 · Make the noun</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="3">3 · Fix the word</button>
+  </div>
+
+  <!-- EXERCISE 1 -->
+  <section class="panel active" id="p1">
+    <div class="task">
+      <h2>Exercise 1: Choose the ending</h2>
+      <p>Which suffix makes a noun from the word? Click your answer. You only get one try, so think first!</p>
+    </div>
+    <ol class="items" id="ex1"></ol>
+    <div class="bar"><span class="score" id="s1"></span><button class="btn ghost" id="r1">Start again</button></div>
+  </section>
+
+  <!-- EXERCISE 2 -->
+  <section class="panel" id="p2">
+    <div class="task">
+      <h2>Exercise 2: Make the noun</h2>
+      <p>Use the word in <span class="cap">capitals</span> to make a noun that fits the gap. Be careful with spelling. Sometimes you need a plural.</p>
+    </div>
+    <ol class="items" id="ex2"></ol>
+    <div class="bar"><button class="btn" id="c2">Check answers</button><button class="btn ghost" id="a2" hidden>Show correct answers</button><button class="btn ghost" id="r2">Start again</button><span class="score" id="s2"></span></div>
+  </section>
+
+  <!-- EXERCISE 3 -->
+  <section class="panel" id="p3">
+    <div class="task">
+      <h2>Exercise 3: Fix the word</h2>
+      <p>The <span class="wrong">underlined</span> word in each sentence is wrong. Some of these words don't exist, and some exist but don't fit the sentence. Write the correct noun.</p>
+    </div>
+    <ol class="items" id="ex3"></ol>
+    <div class="bar"><button class="btn" id="c3">Check answers</button><button class="btn ghost" id="a3" hidden>Show correct answers</button><button class="btn ghost" id="r3">Start again</button><span class="score" id="s3"></span></div>
+  </section>
+
+  <footer>
+    <strong>How this exercise was made</strong><br>
+    Mr Churchman and Claude (an AI assistant made by Anthropic) wrote this together in December 2026. I chose the noun suffixes to practise. Claude wrote the sentences and built this page; I set the task, changed what needed changing, and checked every answer myself. If the page marks your answer wrong and you think you are right, tell me. That is my mistake, not the computer's.
+  </footer>
+</div>
+
+<script>
+(function () {
+  // ---------- data ----------
+  const EX1 = [
+    { base: "dark", cls: "adjective", opts: ["-ness", "-ity", "-ment"], ans: "-ness", noun: "darkness" },
+    { base: "creative", cls: "adjective", opts: ["-ance", "-ness", "-ity"], ans: "-ity", noun: "creativity", note: "The final e disappears, and the stress moves: creaTIVity." },
+    { base: "govern", cls: "verb", opts: ["-tion", "-ment", "-ness"], ans: "-ment", noun: "government" },
+    { base: "relax", cls: "verb", opts: ["-ment", "-ness", "-ation"], ans: "-ation", noun: "relaxation" },
+    { base: "different", cls: "adjective", opts: ["-ity", "-ence", "-ness"], ans: "-ence", noun: "difference", note: "-ent → -ence" },
+    { base: "member", cls: "noun", opts: ["-hood", "-ity", "-ship"], ans: "-ship", noun: "membership" },
+    { base: "adult", cls: "noun", opts: ["-ship", "-hood", "-ness"], ans: "-hood", noun: "adulthood" },
+    { base: "attend", cls: "verb", opts: ["-ee", "-ity", "-ness"], ans: "-ee", noun: "attendee", note: "An attendee is a person who goes to (attends) an event, such as a conference." },
+    { base: "visit", cls: "verb", opts: ["-ee", "-or", "-ment"], ans: "-or", noun: "visitor" },
+    { base: "important", cls: "adjective", opts: ["-ance", "-ity", "-ment"], ans: "-ance", noun: "importance", note: "-ant → -ance" }
+  ];
+
+  const EX2 = [
+    { pre: "The", post: "of the new library will take about two years.", cap: "CONSTRUCT", ans: ["construction"] },
+    { pre: "Thank you for your", post: "– you really helped me when I was ill.", cap: "KIND", ans: ["kindness"] },
+    { pre: "I didn't understand his", post: ", so I asked him to say it again.", cap: "EXPLAIN", ans: ["explanation"], note: "Careful: explain → explAnation (no i)." },
+    { pre: "Our team won thanks to the strong", post: "of our captain.", cap: "LEAD", ans: ["leadership"] },
+    { pre: "Swimming in the lake is at your own risk. The town takes no", post: "for accidents.", cap: "RESPONSIBLE", ans: ["responsibility"], note: "responsible → responsibility (-ible → -ibility)." },
+    { pre: "My dad spent his", post: "in a small village near Lucerne.", cap: "CHILD", ans: ["childhood"] },
+    { pre: "There has been a big", post: "in your writing since September. Well done!", cap: "IMPROVE", ans: ["improvement"] },
+    { pre: "Don't worry about the test. You just need a bit more", post: ".", cap: "CONFIDENT", ans: ["confidence"] },
+    { pre: "Red team or blue team? Please make your", post: "by Friday.", cap: "DECIDE", ans: ["decision"], note: "decide → decision: d becomes s." },
+    { pre: "The company had a great year, so all 200", post: "got a bonus.", cap: "EMPLOY", ans: ["employees"], note: "The people who work for a company are employees (plural!). The boss is the employer." }
+  ];
+
+  const EX3 = [
+    { pre: "Thank you for your", wrong: "helpfulity", post: ". I couldn't have done it without you.", ans: ["helpfulness"], note: "helpful → helpfulness" },
+    { pre: "Our", wrong: "friendhood", post: "started at primary school.", ans: ["friendship"], note: "friend → friendship (-ship = a relationship)." },
+    { pre: "Many old people living alone suffer from", wrong: "loneliity", post: ".", ans: ["loneliness"], note: "lonely → loneliness (y → i + -ness)." },
+    { pre: "We watched the film just for", wrong: "enjoyance", post: ".", ans: ["enjoyment"], note: "enjoy → enjoyment" },
+    { pre: "There's a big", wrong: "differity", post: "between the two prices.", ans: ["difference"], note: "different → difference" },
+    { pre: "The", wrong: "educatement", post: "system in Switzerland is different from the one in the UK.", ans: ["education"], note: "educate → education (the final e disappears)." },
+    { pre: "As a new", wrong: "employer", post: ", Tom had to learn a lot from his boss.", ans: ["employee"], note: "The employer is the boss. Tom works for the company, so he is an employee." },
+    { pre: "Ice hockey is very popular in Switzerland, and its", wrong: "popularness", post: "is still growing.", ans: ["popularity"], note: "popular → popularity" },
+    { pre: "My grandmother likes to tell stories about her", wrong: "girlship", post: "in the 1960s.", ans: ["girlhood"], note: "girl → girlhood (-hood = a time of life, like childhood)." },
+    { pre: "Please be quiet. I need some", wrong: "concentratement", post: ".", ans: ["concentration"], note: "concentrate → concentration (the final e disappears)." }
+  ];
+
+  const norm = s => s.trim().toLowerCase().replace(/\s+/g, " ").replace(/[.!?,]$/, "");
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // ---------- tabs ----------
+  document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === t ? "true" : "false"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "p" + t.dataset.tab));
+  }));
+
+  // ---------- exercise 1 ----------
+  function build1() {
+    const list = document.getElementById("ex1");
+    list.innerHTML = "";
+    let done = 0, right = 0;
+    const score = document.getElementById("s1");
+    score.textContent = "";
+    EX1.forEach(it => {
+      const li = document.createElement("li");
+      li.innerHTML = `<span class="base">${esc(it.base)}</span><span class="cls">(${it.cls})</span><div class="choices"></div><div class="fb"></div>`;
+      const box = li.querySelector(".choices"), fb = li.querySelector(".fb");
+      it.opts.forEach(o => {
+        const b = document.createElement("button");
+        b.className = "choice"; b.textContent = o;
+        b.addEventListener("click", () => {
+          const btns = box.querySelectorAll("button");
+          btns.forEach(x => { x.disabled = true; if (x.textContent === it.ans && o !== it.ans) x.classList.add("show-ok"); });
+          const ok = o === it.ans;
+          b.classList.add(ok ? "picked-ok" : "picked-bad");
+          li.classList.add(ok ? "ok" : "bad");
+          fb.innerHTML = (ok ? "✓ Yes: " : "✗ No, it's ") + `<strong>${esc(it.noun)}</strong>.` + (it.note ? ` <span class="expl">${esc(it.note)}</span>` : "");
+          done++; if (ok) right++;
+          if (done === EX1.length) score.textContent = `Your score: ${right} / ${EX1.length}`;
+        });
+        box.appendChild(b);
+      });
+      list.appendChild(li);
+    });
+  }
+  document.getElementById("r1").addEventListener("click", build1);
+
+  // ---------- gap exercises (2 and 3) ----------
+  function buildGaps(n, data, render) {
+    const list = document.getElementById("ex" + n);
+    const score = document.getElementById("s" + n);
+    const showBtn = document.getElementById("a" + n);
+    list.innerHTML = ""; score.textContent = ""; showBtn.hidden = true;
+    data.forEach((it, i) => {
+      const li = document.createElement("li");
+      li.innerHTML = render(it, i) + `<div class="fb"></div>`;
+      list.appendChild(li);
+    });
+    list.querySelectorAll("input").forEach((inp, i, all) => inp.addEventListener("keydown", e => {
+      if (e.key === "Enter") { e.preventDefault(); (all[i + 1] || document.getElementById("c" + n)).focus(); }
+    }));
+  }
+
+  function check(n, data) {
+    const items = document.querySelectorAll(`#ex${n} > li`);
+    let right = 0;
+    items.forEach((li, i) => {
+      const it = data[i], inp = li.querySelector("input"), fb = li.querySelector(".fb");
+      const val = norm(inp.value);
+      li.classList.remove("ok", "bad");
+      if (!val) { fb.textContent = ""; return; }
+      const ok = it.ans.includes(val);
+      li.classList.add(ok ? "ok" : "bad");
+      if (ok) { right++; fb.innerHTML = "✓ Correct!" + (it.note ? ` <span class="expl">${esc(it.note)}</span>` : ""); }
+      else fb.textContent = "✗ Not quite. Check the ending and the spelling, then try again.";
+    });
+    document.getElementById("s" + n).textContent = `Your score: ${right} / ${data.length}`;
+    document.getElementById("a" + n).hidden = right === data.length;
+  }
+
+  function reveal(n, data) {
+    document.querySelectorAll(`#ex${n} > li`).forEach((li, i) => {
+      const it = data[i], inp = li.querySelector("input"), fb = li.querySelector(".fb");
+      if (li.classList.contains("ok")) return;
+      li.classList.remove("ok"); li.classList.add("bad");
+      fb.innerHTML = `✗ The answer is <strong>${esc(it.ans[0])}</strong>.` + (it.note ? ` <span class="expl">${esc(it.note)}</span>` : "");
+      inp.disabled = true;
+    });
+  }
+
+  const r2 = (it, i) => `${esc(it.pre)} <input class="gap" aria-label="Gap ${i + 1}" autocomplete="off" autocapitalize="off" spellcheck="false">${/^[.,!?]/.test(it.post) ? "" : " "}${esc(it.post)} <span class="cap">(${it.cap})</span>`;
+  const r3 = (it, i) => `${esc(it.pre)} <span class="wrong">${esc(it.wrong)}</span>${it.post.startsWith(".") || it.post.startsWith(",") ? "" : " "}${esc(it.post)}<div class="row">Correct word: <input class="gap" aria-label="Correct word ${i + 1}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`;
+
+  const b2 = () => buildGaps(2, EX2, r2), b3 = () => buildGaps(3, EX3, r3);
+  document.getElementById("c2").addEventListener("click", () => check(2, EX2));
+  document.getElementById("c3").addEventListener("click", () => check(3, EX3));
+  document.getElementById("a2").addEventListener("click", () => reveal(2, EX2));
+  document.getElementById("a3").addEventListener("click", () => reveal(3, EX3));
+  document.getElementById("r2").addEventListener("click", b2);
+  document.getElementById("r3").addEventListener("click", b3);
+
+  build1(); b2(); b3();
+})();
+</script>
+</body>
+</html>
