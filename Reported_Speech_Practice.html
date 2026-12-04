@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Two interactive reported-speech exercises with feedback and hints. Upper-intermediate English practice with Mr Churchman.">
+<meta name="color-scheme" content="light">
+<title>Reported Speech · Mr Churchman’s English</title>
+<style>
+  :root{--ink:#172b3a;--muted:#536476;--line:#dbe4e9;--paper:#fff;--teal:#006b65;--teal-dark:#00554f;--teal-soft:#e6f5f0;--purple:#6244a0;--purple-soft:#f1ecfb;--amber:#805000;--amber-soft:#fff5df;--bg:#f3f7fa;--shadow:0 12px 35px rgba(21,45,64,.055);--radius:22px}
+  *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.44}button,a,summary,textarea{touch-action:manipulation}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #8566bd;outline-offset:4px}button{transition:background .15s,box-shadow .15s,transform .15s}button:not(:disabled):active{transform:translateY(1px)}[hidden]{display:none!important}p,h1,h2,h3{margin:0}a{color:var(--teal)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .skip{position:absolute;top:-80px;left:20px;padding:12px;background:white;z-index:20}.skip:focus{top:15px}.shell{width:min(1120px,calc(100% - 48px));margin:auto}.masthead{height:78px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:.875rem;letter-spacing:.055em}.brand-icon{width:34px;height:34px;border-radius:10px;background:var(--teal);display:grid;place-items:center;color:white;font:bold 30px/1 Georgia,serif;padding-top:6px}.offline{font-size:.875rem;color:var(--muted);display:flex;align-items:center;gap:7px}.offline svg{width:17px;height:17px}
+  .hero{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center;padding:27px 0 34px}.eyebrow{font-weight:700;color:var(--teal);font-size:.875rem;letter-spacing:.075em;text-transform:uppercase;margin-bottom:8px}h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.5rem,4.5vw,3.7rem);font-weight:500;letter-spacing:-.045em;line-height:1.12;margin-bottom:13px}.intro{color:var(--muted);max-width:490px;font-size:1.0625rem}.example{position:relative;padding:5px 3px 7px 35px;max-width:420px;justify-self:end;width:100%}.bubble{border-radius:17px;padding:17px 21px;box-shadow:var(--shadow)}.bubble small{display:block;letter-spacing:.1em;font-size:.75rem;font-weight:700;margin-bottom:5px}.direct-bubble{background:white;margin:0 64px 12px -20px;border-bottom-left-radius:4px}.direct-bubble small{color:var(--muted)}.direct-bubble p{font-size:1.125rem}.report-bubble{background:var(--ink);color:white;margin-left:18px;border-top-right-radius:4px}.report-bubble small{color:#bee3dc}.report-bubble p{font-size:1.125rem}.report-bubble em{font-style:normal;color:#aee7d8;font-weight:650}
+  .overview{background:white;border:1px solid var(--line);border-radius:16px;padding:17px 21px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:25px;margin-bottom:24px}.overview-label{font-size:.875rem;color:var(--muted)}.overview-label strong{display:block;font-size:1rem;color:var(--ink)}.progress-track{height:7px;background:#e7edf1;border-radius:20px;display:flex;overflow:hidden}.progress-solved{background:var(--teal);height:100%;transition:width .3s}.overview-count{font-variant-numeric:tabular-nums;font-size:.875rem;color:var(--muted);white-space:nowrap}.overview-count strong{color:var(--teal)}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}.tab{display:flex;align-items:center;text-align:left;gap:13px;border:1px solid var(--line);background:#eaf0f4;color:var(--muted);padding:16px 20px;border-radius:15px;min-height:75px}.tab[aria-selected=true]{border-color:var(--teal);background:white;box-shadow:inset 0 -3px 0 var(--teal),var(--shadow);color:var(--ink)}.tab-icon{border-radius:11px;width:39px;height:39px;background:rgba(255,255,255,.7);display:grid;place-items:center;color:var(--teal);flex:none}.tab-icon svg{height:22px;width:22px}.tab-copy{flex:1}.tab-copy small{font-size:.75rem;display:block;letter-spacing:.07em;text-transform:uppercase}.tab-copy strong{font-size:1rem;font-weight:650;display:block}.tab-count{font-size:.875rem;border-radius:20px;padding:3px 9px;background:#f0f4f6;color:var(--muted);white-space:nowrap}
+  .workspace{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:22px;align-items:start}.practice{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}.practice-head{display:flex;justify-content:space-between;align-items:center;padding:23px 28px 0;gap:10px}.question-label{font-size:.875rem;font-weight:700;letter-spacing:.035em}.type-label{font-size:.8125rem;color:var(--purple);background:var(--purple-soft);padding:4px 10px;border-radius:20px}.practice-body{padding:19px 28px 25px}h2{font-size:1.5rem;line-height:1.3;font-weight:650;letter-spacing:-.025em;margin-bottom:8px}.instructions{font-size:.9375rem;color:var(--muted);margin-bottom:23px}.quote-label{display:block;font-size:.75rem;color:var(--muted);font-weight:750;text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px}.quote{margin:0;padding:18px 20px;background:#f3f7fa;border-left:3px solid #8ebcb7;border-radius:0 11px 11px 0}.quote p{font-size:1.125rem;line-height:1.55}.quote .speaker{display:block;color:var(--muted);font-size:.875rem;margin-top:5px}.incorrect-wrap{margin-top:19px}.incorrect-sentence{background:#fff8eb;border:1px solid #ecdcb9;padding:14px 18px;border-radius:11px;font-size:1.0625rem}.entry{margin-top:22px}.answer-label{display:block;font-size:.875rem;font-weight:650;margin-bottom:8px}.stem{font-size:1.0625rem;margin-bottom:7px;font-weight:600}.input-wrap{position:relative}textarea{resize:vertical;display:block;width:100%;min-height:105px;max-height:320px;border:1.5px solid #a5b7c4;border-radius:12px;padding:14px 15px;color:var(--ink);background:#fff;line-height:1.5;font-size:1.0625rem;transition:border-color .15s,box-shadow .15s}textarea::placeholder{color:#687b8c}textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px #006b651a}textarea[aria-invalid=true]{border-color:#a87116}textarea.is-correct{border-color:var(--teal);background:#fcfffd}.input-note{color:var(--muted);font-size:.8125rem;margin-top:8px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.btn{padding:10px 16px;border-radius:10px;font-size:.9375rem;font-weight:650;border:1px solid var(--line);color:var(--ink);background:white;min-height:44px}.btn:hover:not(:disabled){background:#f1f5f7}.btn-primary{background:var(--teal);border-color:var(--teal);color:white}.btn-primary:hover:not(:disabled){background:var(--teal-dark)}.btn-subtle{background:#f3f6f8;border-color:#f3f6f8}.feedback{margin-top:20px;border-radius:12px;padding:16px 18px;font-size:.9375rem}.feedback.correct{background:var(--teal-soft);border:1px solid #b9ded0}.feedback.incorrect{background:var(--amber-soft);border:1px solid #e5cfa2}.feedback.neutral{background:#edf3f7;border:1px solid var(--line)}.feedback-title{font-weight:750;display:block;margin-bottom:5px}.feedback.correct .feedback-title{color:var(--teal-dark)}.feedback.incorrect .feedback-title{color:var(--amber)}.feedback p+p{margin-top:7px}.model{font-weight:600}.model-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.065em;display:block;color:var(--muted);margin:12px 0 4px}.hint-box{border-left:3px solid #b49bd7;padding:11px 14px;background:#f7f4fb;border-radius:0 9px 9px 0;font-size:.9375rem;margin-top:16px}.hint-box strong{color:var(--purple)}.practice-nav{border-top:1px solid var(--line);background:#fbfcfd;padding:16px 28px;display:flex;justify-content:space-between;gap:12px;align-items:center}.practice-nav .position{font-size:.8125rem;color:var(--muted)}
+  .sidebar{display:grid;gap:17px}.side-card{border:1px solid var(--line);border-radius:17px;background:white;padding:21px}.side-title{font-size:.9375rem;font-weight:700;margin-bottom:5px}.side-subtitle{font-size:.8125rem;color:var(--muted);margin-bottom:17px}.item-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.item-button{border:1px solid var(--line);border-radius:10px;background:#f3f7fa;aspect-ratio:1;color:var(--muted);font-size:.9375rem;font-weight:650;position:relative;min-height:35px}.item-button:hover{background:#e6eef2}.item-button.solved{background:var(--teal);border-color:var(--teal);color:white}.item-button.retry{background:var(--amber-soft);color:var(--amber);border-color:#e5cfa2}.item-button[aria-current=step]{outline:2px solid var(--ink);outline-offset:3px}.item-grid{padding:3px}.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:17px;font-size:.75rem;color:var(--muted)}.legend-item{display:flex;align-items:center;gap:5px}.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--teal)}.legend .l-retry{background:#d8aa53}.task-note{font-size:.875rem;color:var(--muted);margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.task-note strong{color:var(--ink)}details.side-card{padding:0}summary{cursor:pointer;padding:18px 21px;font-weight:650;font-size:.9375rem}summary::marker{color:var(--teal)}.guide{padding:0 21px 20px;color:var(--muted);font-size:.875rem}.guide h3{font-size:.875rem;color:var(--ink);margin:15px 0 5px}.guide p{margin-bottom:7px}.guide table{width:100%;border-collapse:collapse;font-size:.8125rem;margin:9px 0 11px}.guide td{padding:5px 3px;border-bottom:1px solid var(--line)}.guide th{font-weight:650;text-align:left;font-size:.75rem;color:var(--muted);padding:3px}.guide strong{color:var(--ink)}.guide .aside-note{font-size:.8125rem;border-top:1px solid var(--line);padding-top:11px;margin-top:13px}.save-note{font-size:.8125rem;color:var(--muted);padding:0 4px;display:flex;gap:8px;align-items:flex-start}.save-note svg{width:16px;height:16px;flex:none;margin-top:2px}.completed{padding:21px 25px;margin-top:22px;background:var(--teal-soft);border:1px solid #b9ded0;border-radius:17px}.completed h2{font-size:1.25rem;margin-bottom:5px}.completed p{font-size:.9375rem}.footer{padding:28px 0 30px;display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--muted);font-size:.8125rem}.footer p{max-width:680px}.reset-link{background:none;border:0;padding:10px 0;color:var(--muted);text-decoration:underline;text-underline-offset:4px;font-size:.875rem;white-space:nowrap}.reset-link:hover{color:var(--ink)}dialog{max-width:min(440px,calc(100% - 36px));padding:28px;border:1px solid var(--line);border-radius:19px;box-shadow:0 20px 80px #172b3a30;color:var(--ink)}dialog::backdrop{background:#172b3a65}dialog h2{font-size:1.35rem}dialog p{color:var(--muted);font-size:.9375rem;margin-top:10px}dialog .actions{justify-content:flex-end;margin-top:24px}.noscript{background:#fff0d1;padding:20px;text-align:center}
+  @media(max-width:950px){.workspace{grid-template-columns:minmax(0,1fr) 236px;gap:17px}.side-card{padding:18px}.practice-head{padding:21px 23px 0}.practice-body{padding:18px 23px 23px}.practice-nav{padding:15px 23px}.item-grid{gap:6px}.hero{gap:10px}.example{padding-left:20px}.overview{gap:18px}}
+  @media(max-width:760px){.shell{width:calc(100% - 32px)}.masthead{height:64px}.hero{grid-template-columns:1fr;padding:22px 0 25px}.example{display:none}h1{font-size:2.65rem}.intro{max-width:none}.overview{grid-template-columns:1fr auto;gap:10px;padding:15px 17px;margin-bottom:19px}.overview .progress-track{grid-column:1/-1;grid-row:2}.overview-label{display:flex;gap:6px;align-items:center}.overview-label strong{display:inline}.overview-label>span{display:none}.overview-count{font-size:.8125rem}.tabs{gap:9px;margin-bottom:18px}.tab{padding:13px 12px;gap:8px;min-height:74px}.tab-icon{display:none}.tab-copy strong{font-size:.9375rem}.tab-copy small{font-size:.6875rem}.tab-count{padding:3px 7px;font-size:.75rem}.workspace{grid-template-columns:1fr}.sidebar{grid-row:1;gap:10px}.navigator-card{padding:15px 17px}.side-title{display:inline}.side-subtitle{display:inline;margin-left:5px;font-size:.75rem}.item-grid{grid-template-columns:repeat(10,1fr);gap:7px;margin-top:12px}.item-button{min-height:33px;font-size:.8125rem;border-radius:8px}.legend{margin-top:10px}.task-note{display:none}.sidebar details.side-card{display:none}.save-note{display:none}.practice-head{padding:22px 21px 0}.practice-body{padding:18px 21px 22px}.practice-nav{padding:15px 21px}.footer{align-items:flex-start;gap:12px;font-size:.75rem}.footer p{max-width:75%}.mobile-guide{display:block!important;margin-top:18px}h2{font-size:1.35rem}}
+  @media(min-width:761px){.mobile-guide{display:none!important}}
+  @media(max-width:480px){.item-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.item-button{min-width:0;min-height:38px;aspect-ratio:auto;padding:0}}
+  @media(max-width:400px){.shell{width:calc(100% - 24px)}.offline{font-size:.75rem}.brand{font-size:.75rem;gap:8px}.brand-icon{width:29px;height:29px}.tab{padding:12px 10px}.tab-copy strong{font-size:.875rem}.tab-count{display:none}.item-grid{gap:6px}.item-button{min-height:38px}.practice-head{padding:20px 17px 0}.practice-body{padding:17px}.practice-nav{padding:14px 17px}.quote{padding:15px}.type-label{font-size:.75rem}.actions{gap:7px}.btn{padding:10px 12px}.practice-nav .position{display:none}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#practice-title">Skip to the exercise</a>
+<noscript><p class="noscript">Enable JavaScript to use the exercises. Download this HTML file and open it in a web browser if your school platform only shows a preview.</p></noscript>
+<div class="shell">
+  <header class="masthead">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">”</span><span>MR CHURCHMAN’S ENGLISH</span></div>
+    <div class="offline"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h10l4 4v14H5zM15 3v5h4M8 13l3 3 5-6"/></svg>Self-practice</div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div><p class="eyebrow">Upper intermediate · Grammar</p><h1 id="page-title">Reported speech.</h1><p class="intro">Practise statements, questions and requests—one sentence at a time.</p></div>
+      <div class="example" aria-label="Example: I’m ready becomes She said she was ready.">
+        <div class="bubble direct-bubble"><small>DIRECT SPEECH</small><p>“I’m ready.”</p></div>
+        <div class="bubble report-bubble"><small>REPORTED SPEECH</small><p>She said <em>she was</em> ready.</p></div>
+      </div>
+    </section>
+    <section class="overview" aria-label="Overall progress">
+      <div class="overview-label"><strong id="completed-count">0 of 20 completed</strong><span>Work at your own pace.</span></div>
+      <div id="overall-progress" class="progress-track" role="progressbar" aria-label="Items completed" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><div class="progress-solved" id="solved-bar" style="width:0%"></div></div>
+      <p class="overview-count"><strong id="solved-count">0 solved</strong></p>
+    </section>
+    <div class="tabs" role="tablist" aria-label="Choose an exercise">
+      <button id="tab-0" class="tab" role="tab" aria-selected="true" aria-controls="exercise-panel" tabindex="0" data-exercise="0"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5h18v12H9l-5 4v-4H3zM7 9h10M7 13h7"/></svg></span><span class="tab-copy"><small>Exercise 1</small><strong>Direct to reported</strong></span><span class="tab-count" id="tab-count-0">0 / 10</span></button>
+      <button id="tab-1" class="tab" role="tab" aria-selected="false" aria-controls="exercise-panel" tabindex="-1" data-exercise="1"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg></span><span class="tab-copy"><small>Exercise 2</small><strong>Spot the mistake</strong></span><span class="tab-count" id="tab-count-1">0 / 10</span></button>
+    </div>
+    <div class="workspace" id="exercise-panel" role="tabpanel" aria-labelledby="tab-0">
+      <section class="practice" aria-labelledby="practice-title">
+        <div class="practice-head"><p class="question-label" id="question-number">ITEM 01 / 10</p><span class="type-label" id="question-type">Statement</span></div>
+        <div class="practice-body">
+          <h2 id="practice-title" tabindex="-1">Pass the message on.</h2>
+          <p class="instructions" id="instructions">Complete the report using the beginning given.</p>
+          <div><span class="quote-label">Original words</span><blockquote class="quote"><p id="direct-quote"></p><span id="speaker" class="speaker"></span></blockquote></div>
+          <div class="incorrect-wrap" id="incorrect-wrap" hidden><span class="quote-label">Report with one mistake</span><p class="incorrect-sentence" id="incorrect-sentence"></p></div>
+          <div class="entry"><label class="answer-label" for="answer" id="answer-label">Complete the report</label><p class="stem" id="stem"></p><div class="input-wrap"><textarea id="answer" rows="2" maxlength="700" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-describedby="input-note" placeholder="Continue the sentence here…"></textarea></div><p class="input-note" id="input-note">Use the original wording as far as possible. Contractions are welcome.</p></div>
+          <div class="actions"><button class="btn btn-primary" id="check">Check answer</button><button class="btn btn-subtle" id="hint" aria-expanded="false" aria-controls="hint-box">Give me a hint</button></div>
+          <div id="hint-box" class="hint-box" hidden></div>
+          <div id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+        </div>
+        <nav class="practice-nav" aria-label="Move between items"><button class="btn" id="previous">Previous</button><span class="position" id="position">Item 1 of 10</span><button class="btn" id="next">Next item</button></nav>
+      </section>
+      <aside class="sidebar" aria-label="Exercise navigation and help">
+        <section class="side-card navigator-card"><h2 class="side-title">Your practice</h2><p class="side-subtitle">Choose any item.</p><div class="item-grid" id="item-grid" aria-label="Item navigation"></div><div class="legend" aria-label="Item status key"><span class="legend-item"><i aria-hidden="true"></i>Solved</span><span class="legend-item"><i class="l-retry" aria-hidden="true"></i>Try again</span></div><p class="task-note"><strong>Imagine it is several weeks later.</strong> Use backshift. Change pronouns and time expressions where needed.</p></section>
+        <details class="side-card" id="desktop-guide"><summary>Need a quick reminder?</summary><div class="guide" id="guide-content">
+          <p><strong>For both exercises:</strong> the conversations took place several weeks ago. Use backshift throughout.</p>
+          <h3>Move the tense back</h3><table><caption class="sr-only">Common backshift patterns</caption><thead><tr><th>Direct</th><th>Reported</th></tr></thead><tbody><tr><td>am / is / are</td><td>was / were</td></tr><tr><td>present simple</td><td>past simple</td></tr><tr><td>present continuous</td><td>past continuous</td></tr><tr><td>present perfect</td><td>past perfect</td></tr><tr><td>past simple</td><td>past perfect</td></tr><tr><td>past continuous</td><td>past perfect continuous</td></tr><tr><td>will / can</td><td>would / could</td></tr></tbody></table>
+          <h3>Statements</h3><p>Use <strong>said (that)</strong> or <strong>told someone (that)</strong>. Check who each pronoun refers to.</p>
+          <h3>Questions</h3><p>Use <strong>asked + if / whether</strong> for yes/no questions. Keep the question word in wh-questions. Use statement word order: <strong>subject + verb</strong>.</p>
+          <h3>Requests</h3><p><strong>asked someone to …</strong><br><strong>asked someone not to …</strong></p>
+          <h3>Time expressions</h3><p>“Tomorrow” becomes <strong>the next / following day</strong>; “yesterday” becomes <strong>the day before / previous day</strong>.</p>
+          <p class="aside-note">In everyday conversation, backshift is sometimes optional. In these exercises, practise the full changes.</p>
+        </div></details>
+        <p class="save-note"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h14v18H5zM8 3v6h8V3M8 21v-8h8v8"/></svg><span id="save-message">Progress is saved on this device. No sign-in needed.</span></p>
+      </aside>
+    </div>
+    <details class="side-card mobile-guide" id="mobile-guide"><summary>Instructions & quick reminder</summary><div class="guide" id="mobile-guide-content"></div></details>
+    <section class="completed" id="completed" aria-live="polite" hidden><h2>Both exercises complete.</h2><p id="completion-message"></p><p>You can revisit any item, or start again for a fresh attempt.</p></section>
+  </main>
+  <footer class="footer"><p>Designed by Mr Churchman with ChatGPT. Works offline in a browser.<br><span id="footer-save">Your answers stay on this device.</span></p><button class="reset-link" id="reset">Start again</button></footer>
+</div>
+<dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">Start a fresh attempt?</h2><p>This clears your answers and progress in both exercises on this device.</p><div class="actions"><button class="btn" id="cancel-reset" autofocus>Keep practising</button><button class="btn btn-primary" id="confirm-reset">Start again</button></div></dialog>
+<script>
+'use strict';
+// All content and marking run locally. No network requests or external dependencies.
+const yn = body => `(?:(?:if|whether) ${body}(?: or not)?|whether or not ${body})`;
+const nextDay = '(?:the (?:next|following) day|(?:one|a) day later)';
+const previousDay = '(?:the (?:day before|previous day|preceding day)|(?:one|a) day earlier)';
+const previousNight = '(?:the (?:night before|previous night|preceding night))';
+const EXERCISES = [
+  [
+    {type:'Statement',quote:'“I’m trying to find a part-time job,”',speaker:'Emily said.',stem:'Emily said that',model:'she was trying to find a part-time job.',pattern:'she was trying to find a part time job',hint:'Emily is the speaker. Change “I” and backshift “am trying”.',explanation:'“I” becomes “she”, and the present continuous “am trying” becomes the past continuous “was trying”.'},
+    {type:'Statement',quote:'“We haven’t received the results yet,”',speaker:'the students told their teacher.',stem:'The students told their teacher that',model:'they had not received the results yet.',pattern:'they had not received (?:the|their) results yet',hint:'The students are speaking about themselves. Backshift the present perfect.',explanation:'“We” becomes “they”. The present perfect “haven’t received” becomes “hadn’t received”.'},
+    {type:'Statement',quote:'“I left my phone at home yesterday,”',speaker:'Ben said.',stem:'Ben said that',model:'he had left his phone at home the day before.',pattern:`(?:he|ben) had left his phone at home ${previousDay}`,hint:'Check the owner of the phone, the past simple verb and “yesterday”.',explanation:'“Left” becomes “had left”; “my” becomes “his”. Use “the day before” or “the previous day” for “yesterday”.'},
+    {type:'Statement',quote:'“I’ll send you the documents tomorrow,”',speaker:'Olivia told Jack.',stem:'Olivia told Jack that',model:'she would send him the documents the following day.',pattern:`(?:she|olivia) would send (?:(?:him|jack) the documents|the documents to (?:him|jack)) ${nextDay}`,hint:'Olivia is speaking to Jack. What happens to “I”, “will”, “you” and “tomorrow”?',explanation:'“I’ll” becomes “she would”, and “you” refers to Jack. “Tomorrow” becomes “the following day” or “the next day”.'},
+    {type:'Yes/no question',quote:'“Do you know how to get to the station?”',speaker:'the tourist asked me.',stem:'The tourist asked me',model:'if I knew how to get to the station.',pattern:yn('i knew how to get to the station'),hint:'Begin with “if” or “whether”. Use statement word order and backshift “know”.',explanation:'A reported yes/no question needs “if” or “whether”. Drop the question auxiliary “do” and use “I knew”.'},
+    {type:'Yes/no question',quote:'“Have you ever taken part in a competition?”',speaker:'Ella asked me.',stem:'Ella asked me',model:'whether I had ever taken part in a competition.',pattern:yn('i had ever taken part in a competition'),hint:'Use “if” or “whether”, then the subject. Backshift the present perfect.',explanation:'“Have you ever taken” becomes “I had ever taken”. Both “if” and “whether” work here.'},
+    {type:'Wh-question',quote:'“Why did you leave the party so early?”',speaker:'Mia asked Jack.',stem:'Mia asked Jack',model:'why he had left the party so early.',pattern:'why (?:he|jack) had left the party so early',hint:'Keep “why”. Put the subject before the verb, and backshift the past simple.',explanation:'“Why” stays, but “did you leave” becomes “he had left”. Reported questions use statement word order.'},
+    {type:'Wh-question',quote:'“What were you doing at nine o’clock last night?”',speaker:'Sam asked me.',stem:'Sam asked me',model:'what I had been doing at nine o’clock the night before.',pattern:`what i had been doing at (?:(?:nine|9)(?: oclock)?(?: (?:pm|p m))?|21 00) ${previousNight}`,hint:'Use the full backshift of the past continuous. Also change “last night”.',explanation:'For the full backshift used in this practice, “were doing” becomes “had been doing”. “Last night” becomes “the night before” or “the previous night”.'},
+    {type:'Request',quote:'“Please lend me your charger,”',speaker:'Noah said to Ava.',stem:'Noah asked Ava',model:'to lend him her charger.',pattern:'to lend (?:(?:him|noah) her charger|her charger to (?:him|noah))',hint:'Use “asked someone to …”. Noah wants to borrow Ava’s charger.',explanation:'Report a request with “asked + person + to + verb”. “Me” refers to Noah, and “your charger” is Ava’s charger.'},
+    {type:'Negative request',quote:'“Please don’t use my laptop without asking me,”',speaker:'Sophie said to her brother.',stem:'Sophie asked her brother',model:'not to use her laptop without asking her.',pattern:'(?:not to|to not) use (?:her|sophie\'s) laptop without asking (?:her|sophie)(?: first)?',hint:'Make the request negative with “not to”. The laptop belongs to Sophie.',explanation:'The usual pattern is “asked + person + not to + verb”. “My” and “me” become “her”. “To not use” is also accepted.'}
+  ],
+  [
+    {type:'Question',quote:'“Where are you going?”',speaker:'Lucy asked me.',original:'Lucy asked me where was I going.',model:'Lucy asked me where I was going.',pattern:'lucy asked me where i was going',hint:'Look at the order of the subject and verb after “where”.',explanation:'Reported questions use statement word order: “I was going”, not “was I going”.',sample:'I was'},
+    {type:'Question',quote:'“Did you enjoy the concert?”',speaker:'Mark asked Anna.',original:'Mark asked Anna she had enjoyed the concert.',model:'Mark asked Anna if she had enjoyed the concert.',pattern:`mark asked anna ${yn('she had enjoyed the concert')}`,hint:'A word is missing between “Anna” and “she”. Which link introduces a yes/no question?',explanation:'A reported yes/no question needs “if” or “whether”. Both are correct here.',sample:'if'},
+    {type:'Statement',quote:'“I can’t open this file,”',speaker:'Daniel said.',original:'Daniel said that he can’t open that file.',model:'Daniel said that he couldn’t open that file.',pattern:'daniel said (?:that )?he could not open that file',hint:'The pronoun and “this” have changed. Has the modal verb been backshifted?',explanation:'For backshift, “can’t” becomes “couldn’t”.',sample:'couldn’t'},
+    {type:'Statement',quote:'“I’ve forgotten my password,”',speaker:'Grace told me.',original:'Grace told me that she had forgotten my password.',model:'Grace told me that she had forgotten her password.',pattern:'grace told me (?:that )?she had forgotten her password',hint:'Whose password has been forgotten?',explanation:'Grace is talking about her own password, so “my password” becomes “her password”.',sample:'her'},
+    {type:'Statement',quote:'“We’re leaving tomorrow,”',speaker:'the twins said.',original:'The twins said that they were leaving tomorrow.',model:'The twins said that they were leaving the following day.',pattern:`the twins said (?:that )?they were leaving ${nextDay}`,hint:'The conversation was several weeks ago. Check the time expression.',explanation:'When reporting this conversation later, change “tomorrow” to “the following day” or “the next day”.',sample:'the following day'},
+    {type:'Request',quote:'“Please carry this box for me,”',speaker:'Mrs Hill said to Tom.',original:'Mrs Hill asked Tom carrying that box for her.',model:'Mrs Hill asked Tom to carry that box for her.',pattern:'mrs hill asked tom to carry that box for her',hint:'Which verb form follows “asked Tom” when reporting a request?',explanation:'Use “asked + person + to + verb”: “asked Tom to carry”.',sample:'to carry'},
+    {type:'Negative request',quote:'“Please don’t open the attachment,”',speaker:'Ava said to me.',original:'Ava asked me not opening the attachment.',model:'Ava asked me not to open the attachment.',pattern:'ava asked me (?:not to|to not) open the attachment',hint:'“Not” is in place, but the following verb form needs changing.',explanation:'The usual negative request pattern is “asked + person + not to + verb”. Replace “opening” with “to open”.',sample:'to open'},
+    {type:'Statement',quote:'“I’ll wait outside,”',speaker:'Leo said.',original:'Leo said that he will wait outside.',model:'Leo said that he would wait outside.',pattern:'leo said (?:that )?he would wait outside',hint:'One future auxiliary still needs backshifting.',explanation:'“Will” becomes “would” after a past reporting verb in this exercise.',sample:'would'},
+    {type:'Question',quote:'“How many tickets have you bought?”',speaker:'Emma asked Josh.',original:'Emma asked Josh how many tickets he has bought.',model:'Emma asked Josh how many tickets he had bought.',pattern:'emma asked josh how many tickets he had bought',hint:'The word order is correct. Check the tense of “has bought”.',explanation:'The present perfect “has bought” must be backshifted to the past perfect “had bought”.',sample:'had'},
+    {type:'Question',quote:'“Are you listening to me?”',speaker:'Mrs Green asked us.',original:'Mrs Green asked us whether were we listening to her.',model:'Mrs Green asked us whether we were listening to her.',pattern:`mrs green asked us ${yn('we were listening to her')}`,hint:'“Whether” is correct. Look at the two words immediately after it.',explanation:'After “whether”, use statement word order: “we were listening”.',sample:'we were'}
+  ]
+];
+const STORAGE_KEY = 'churchman-reported-speech-practice-v1';
+const blankItem = () => ({answer:'',status:'idle',hint:false,attempts:0});
+const freshState = () => ({version:2,exercise:0,positions:[0,0],items:EXERCISES.map(ex=>ex.map(blankItem))});
+let state = freshState();
+let storageAvailable = true;
+try {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if(raw){
+    const saved = JSON.parse(raw);
+    if([1,2].includes(saved.version) && Array.isArray(saved.items) && saved.items.length===2){
+      state.exercise = saved.exercise===1?1:0;
+      state.positions = [0,1].map(e=>Number.isInteger(saved.positions?.[e]) && saved.positions[e]>=0 && saved.positions[e]<10?saved.positions[e]:0);
+      state.items = EXERCISES.map((ex,e)=>ex.map((_,i)=>{
+        const item=saved.items[e]?.[i];
+        if(!item || typeof item.answer!=='string') return blankItem();
+        return {answer:item.answer.slice(0,700),status:['idle','incorrect','correct'].includes(item.status)?item.status:'idle',hint:item.hint===true,attempts:Number.isFinite(item.attempts)?Math.max(0,item.attempts):0};
+      }));
+    }
+  }
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+}catch(error){storageAvailable=false;}
+
+// Expand contractions without treating ambiguous “I'd” as only one tense.
+function variants(raw){
+  let value=String(raw).normalize('NFKC').toLowerCase().replace(/[’‘ʼ`]/g,"'").replace(/[‐‑‒–—−-]/g,' ');
+  value=value.replace(/\bwon't\b/g,'will not').replace(/\bcan't\b/g,'can not').replace(/\bcannot\b/g,'can not').replace(/\bshan't\b/g,'shall not');
+  value=value.replace(/\b(is|are|was|were|has|have|had|do|does|did|would|could|should|must|need|might)n\x27t\b/g,'$1 not');
+  value=value.replace(/\b(i)'m\b/g,'$1 am').replace(/\b(you|we|they)'re\b/g,'$1 are').replace(/\b(i|you|we|they)'ve\b/g,'$1 have').replace(/\b(i|you|he|she|it|we|they)'ll\b/g,'$1 will');
+  value=value.replace(/\bo'?clock\b/g,'oclock');
+  const clean=s=>s.replace(/[.,!?;:"“”()[\]{}…]/g,' ').replace(/\s+/g,' ').trim();
+  let choices=[value];
+  for(let n=0;n<5 && choices.some(x=>/\b(i|you|he|she|it|we|they)'d\b/.test(x));n++){
+    choices=choices.flatMap(x=>/\b(i|you|he|she|it|we|they)'d\b/.test(x)?[x.replace(/\b(i|you|he|she|it|we|they)'d\b/,'$1 had'),x.replace(/\b(i|you|he|she|it|we|they)'d\b/,'$1 would')]:[x]);
+  }
+  for(let n=0;n<5 && choices.some(x=>/\b(he|she|it|that|there)'s\b/.test(x));n++){
+    choices=choices.flatMap(x=>/\b(he|she|it|that|there)'s\b/.test(x)?[x.replace(/\b(he|she|it|that|there)'s\b/,'$1 is'),x.replace(/\b(he|she|it|that|there)'s\b/,'$1 has')]:[x]);
+  }
+  return [...new Set(choices.map(clean))];
+}
+function matches(exercise,index,raw){
+  if(!raw.trim()) return false;
+  const item=EXERCISES[exercise][index], target=new RegExp('^(?:'+item.pattern+')$');
+  if(exercise===0){
+    const stems=variants(item.stem).flatMap(s=>[s,s.replace(/ that$/,'')]);
+    return variants(raw).some(candidate=>{
+      const options=[candidate];
+      for(const stem of stems) if(candidate.startsWith(stem+' ')) options.push(candidate.slice(stem.length+1));
+      if(index<4) options.push(...options.map(x=>x.replace(/^that /,'')));
+      return options.some(x=>target.test(x));
+    });
+  }
+  // Check a correction by inserting it in, or replacing one continuous part of,
+  // the original sentence. This accepts both minimal fixes and longer corrections.
+  const originals=variants(item.original).map(x=>x.split(' '));
+  for(const candidate of variants(raw)){
+    if(target.test(candidate)) return true;
+    for(const words of originals){
+      for(let start=0;start<=words.length;start++){
+        for(let end=start;end<=words.length;end++){
+          const repaired=[...words.slice(0,start),candidate,...words.slice(end)].join(' ');
+          if(target.test(repaired)) return true;
+        }
+      }
+    }
+  }
+  return false;
+}
+const $=id=>document.getElementById(id);
+const currentItem=()=>EXERCISES[state.exercise][state.positions[state.exercise]];
+const currentState=()=>state.items[state.exercise][state.positions[state.exercise]];
+const isSolved=s=>s.status==='correct';
+const isCompleted=isSolved;
+function persist(){
+  if(!storageAvailable) return;
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}
+  catch(error){storageAvailable=false;updateStorageNote();}
+}
+function updateStorageNote(){
+  $('save-message').textContent=storageAvailable?'Progress is saved on this device. No sign-in needed.':'Progress lasts for this session. Browser storage is unavailable.';
+  $('footer-save').textContent=storageAvailable?'Your answers stay on this device.':'Keep this page open: progress is available for this session only.';
+}
+function make(tag,text,className){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node;}
+function showFeedback(mode,title,body,showModel=false){
+  const box=$('feedback');box.replaceChildren();box.className='feedback '+mode;box.hidden=false;
+  box.append(make('strong',title,'feedback-title'));
+  if(body)box.append(make('p',body));
+  if(showModel){
+    const item=currentItem();
+    box.append(make('span','One correct version','model-label'));
+    box.append(make('p',state.exercise===0?item.stem+' '+item.model:item.model,'model'));
+  }
+}
+function renderFeedback(){
+  const item=currentItem(),record=currentState();
+  $('answer').classList.toggle('is-correct',record.status==='correct');
+  $('answer').setAttribute('aria-invalid',String(record.status==='incorrect'));
+  if(record.status==='correct')showFeedback('correct','Correct. Nicely done.',item.explanation,state.exercise===1);
+  else if(record.status==='incorrect')showFeedback('incorrect','Not quite matched yet.',item.hint+' Use the original wording as far as possible. Try again, or ask Mr Churchman if you are still stuck.');
+  else{$('feedback').hidden=true;$('feedback').replaceChildren();}
+  const hint=$('hint-box');hint.hidden=!record.hint;hint.replaceChildren();
+  if(record.hint){hint.append(make('strong','Hint: '),document.createTextNode(item.hint));}
+  $('hint').textContent=record.hint?'Hide hint':'Give me a hint';
+  $('hint').setAttribute('aria-expanded',String(record.hint));
+}
+function updateProgress(){
+  const items=state.items.flat(),solved=items.filter(isSolved).length,total=solved;
+  $('completed-count').textContent=`${total} of 20 completed`;
+  $('solved-count').textContent=`${solved} solved`;
+  $('solved-bar').style.width=(solved*5)+'%';
+  $('overall-progress').setAttribute('aria-valuenow',String(total));
+  $('overall-progress').setAttribute('aria-valuetext',`${solved} solved out of 20`);
+  [0,1].forEach(e=>{$('tab-count-'+e).textContent=`${state.items[e].filter(isCompleted).length} / 10`;});
+  const grid=$('item-grid');
+  if(grid.children.length!==10){grid.replaceChildren();for(let i=0;i<10;i++){const b=make('button',String(i+1),'item-button');b.type='button';b.addEventListener('click',()=>navigate(state.exercise,i,true));grid.append(b);}}
+  Array.from(grid.children).forEach((button,i)=>{
+    const record=state.items[state.exercise][i];
+    const style=record.status==='correct'?'solved':record.status==='incorrect'?'retry':'';
+    const label=style==='retry'?'try again':style||'not completed';
+    button.className='item-button'+(style?' '+style:'');
+    button.setAttribute('aria-label',`Item ${i+1}: ${label}`);
+    if(i===state.positions[state.exercise])button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');
+  });
+  $('completed').hidden=total!==20;
+  if(total===20)$('completion-message').textContent='You solved all 20 items. Well done!';
+}
+function render(){
+  const e=state.exercise,index=state.positions[e],item=currentItem(),record=currentState();
+  [0,1].forEach(n=>{const t=$('tab-'+n);t.setAttribute('aria-selected',String(n===e));t.tabIndex=n===e?0:-1;});
+  $('exercise-panel').setAttribute('aria-labelledby','tab-'+e);
+  $('question-number').textContent=`ITEM ${String(index+1).padStart(2,'0')} / 10`;
+  $('question-type').textContent=item.type;
+  $('practice-title').textContent=e===0?'Pass the message on.':'Find it. Fix it.';
+  $('instructions').textContent=e===0?'Complete the report using the beginning given. It is several weeks later: use full backshift.':'Each report contains one mistake. It is several weeks later: use full backshift. Type only the correction; for a missing word, type the word to add.';
+  $('direct-quote').textContent=item.quote;$('speaker').textContent=item.speaker;
+  $('incorrect-wrap').hidden=e===0;$('incorrect-sentence').textContent=item.original||'';
+  $('stem').hidden=e===1;$('stem').textContent=item.stem||'';
+  $('answer-label').textContent=e===0?'Complete the report':'Your correction';
+  $('answer').placeholder=e===0?'Continue the sentence here…':'Type the corrected word(s)…';
+  $('answer').value=record.answer;
+  $('input-note').textContent=e===0?'Use the original wording as far as possible. Contractions are welcome.':'Replace just the incorrect part. A longer correction or the full corrected sentence also works.';
+  $('position').textContent=`Item ${index+1} of 10`;
+  $('previous').disabled=index===0;
+  $('next').disabled=e===1&&index===9;
+  $('next').textContent=e===0&&index===9?'Exercise 2':'Next item';
+  renderFeedback();updateProgress();
+}
+function navigate(exercise,index,focus=false){
+  state.exercise=exercise;state.positions[exercise]=index;persist();render();
+  if(focus)$('practice-title').focus({preventScroll:true});
+}
+function checkAnswer(){
+  const record=currentState();record.answer=$('answer').value;
+  if(!record.answer.trim()){
+    showFeedback('neutral','Your turn first.','Type an answer, or use a hint to get started.');$('answer').focus();return;
+  }
+  record.attempts++;record.status=matches(state.exercise,state.positions[state.exercise],record.answer)?'correct':'incorrect';
+  persist();renderFeedback();updateProgress();
+}
+$('answer').addEventListener('input',()=>{
+  const record=currentState();record.answer=$('answer').value;
+  if(record.status!=='idle'){record.status='idle';renderFeedback();updateProgress();}
+  persist();
+});
+$('answer').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();checkAnswer();}});
+$('check').addEventListener('click',checkAnswer);
+$('hint').addEventListener('click',()=>{const record=currentState();record.hint=!record.hint;persist();renderFeedback();});
+$('previous').addEventListener('click',()=>{const i=state.positions[state.exercise];if(i>0)navigate(state.exercise,i-1,true);});
+$('next').addEventListener('click',()=>{const e=state.exercise,i=state.positions[e];if(i<9)navigate(e,i+1,true);else if(e===0)navigate(1,state.positions[1],true);});
+document.querySelectorAll('[data-exercise]').forEach(button=>{
+  button.addEventListener('click',()=>{const e=Number(button.dataset.exercise);navigate(e,state.positions[e]);});
+  button.addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){event.preventDefault();const e=event.key==='Home'?0:event.key==='End'?1:1-state.exercise;navigate(e,state.positions[e]);$('tab-'+e).focus();}});
+});
+$('reset').addEventListener('click',()=>$('reset-dialog').showModal());
+$('cancel-reset').addEventListener('click',()=>$('reset-dialog').close());
+$('confirm-reset').addEventListener('click',()=>{state=freshState();persist();$('reset-dialog').close();render();$('practice-title').focus();});
+$('mobile-guide-content').innerHTML=$('guide-content').innerHTML;
+// Recheck restored solved answers rather than trusting obsolete marking state.
+state.items.forEach((items,e)=>items.forEach((record,i)=>{if(record.status==='correct'&&!matches(e,i,record.answer))record.status='idle';}));
+updateStorageNote();render();persist();
+</script>
+</body>
+</html>
