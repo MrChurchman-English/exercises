@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passive with Two Objects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clear classroom worksheet; encouraging, never fussy
+   IDEA: an exercise book marked in red pen
+   PICTURE: the rule itself, drawn as a two-way transformation card
+   COLOUR and TYPE: white paper, deep ink blue, red marking pen; Lexend + Source Sans 3
+   LAYOUT: one reading column, numbered items, actions at the foot of each exercise */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10161f);--paper:light-dark(#f4f6fa,#18212d);--ink:light-dark(#14213d,#e8edf5);--muted:light-dark(#5a6478,#9aa6b8);--blue:light-dark(#1f4e9c,#7fa8ec);--red:light-dark(#c62f2f,#ff7b72);--green:light-dark(#1d7a46,#5fd08f);--line:light-dark(#d8dde6,#2c3747)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Lexend,system-ui,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header h1{font-size:clamp(32px,5vw,46px)}
+header p{color:var(--muted);margin:.6em 0 0;max-width:62ch}
+.rule{margin-top:28px;background:var(--paper);border-radius:14px;padding:clamp(18px,3vw,28px);display:grid;gap:14px}
+.rule .row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center}
+.rule .s{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:18px}
+.rule .tag{display:block;font-size:13px;color:var(--muted);margin-bottom:2px}
+.rule .arrow{font-size:26px;color:var(--red);font-family:Lexend,sans-serif}
+.rule b.p{color:var(--blue)}.rule b.t{color:var(--red)}
+.rule .note{font-size:15px;color:var(--muted);margin:0}
+@media(max-width:600px){.rule .row{grid-template-columns:1fr}.rule .arrow{transform:rotate(90deg);justify-self:center}}
+</style>
+<div class="wrap">
+<header>
+  <h1>The passive with two objects</h1>
+  <p>Verbs like <i>give, send, show, offer, tell, lend, promise</i> have two objects: a person and a thing. Either one can become the subject of a passive sentence. In English, we usually prefer the <b>person</b> as the subject.</p>
+  <div class="rule" aria-label="Rule example">
+    <div class="row">
+      <div class="s"><span class="tag">Thing as subject</span><b class="t">A present</b> was bought for <b class="p">me</b>.</div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="s"><span class="tag">Person as subject</span><b class="p">I</b> was bought <b class="t">a present</b>.</div>
+    </div>
+    <p class="note">When the thing is the subject, you need <i>to</i> or <i>for</i> before the person. When the person is the subject, you don't. Watch the pronouns: <i>me → I, him → he, us → we, them → they</i>.</p>
+  </div>
+</header>
+</div>
+
+<style>
+section{border-top:1px solid var(--line)}
+section h2{font-size:clamp(24px,3.4vw,30px)}
+.task{color:var(--muted);margin:.4em 0 1.2em}
+ol.items{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.item{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px 10px}
+.num{font-family:Lexend,sans-serif;color:var(--blue);font-weight:600;padding-top:1px}
+.prompt{margin:0 0 6px}
+.field{display:flex;gap:8px;align-items:center}
+input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
+input:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 40%,transparent);border-color:var(--blue)}
+input.ok{border-color:var(--green)}input.bad{border-color:var(--red)}
+.mark{flex:none;width:1.6em;text-align:center;font-weight:600;font-size:20px}
+.mark.ok{color:var(--green)}.mark.bad{color:var(--red)}
+.key{font-size:15px;color:var(--blue);margin:6px 0 0;display:none;padding:6px 10px;background:var(--paper);border-radius:8px}
+.key.show{display:block}
+.key::before{content:"Hint: ";font-weight:600}
+.sub{font-size:14px;color:var(--muted);margin:10px 0 4px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:24px}
+button{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--blue);background:var(--blue);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--blue)}
+button:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 40%,transparent);outline-offset:2px}
+.score{font-family:Lexend,sans-serif;font-weight:600;margin-left:auto}
+</style>
+
+<section><div class="wrap">
+  <h2>1 · Make the person the subject</h2>
+  <p class="task">Rewrite each sentence so that the <b>person</b> is the subject. Keep the same tense.<br>Example: <i>A present was bought for me.</i> → <i>I was bought a present.</i></p>
+  <ol class="items" id="ex1"></ol>
+  <div class="bar"><button data-check="ex1">Check</button><button class="ghost" data-hint="ex1">Give me a hint</button><button class="ghost" data-reset="ex1">Start again</button><span class="score" id="ex1-score"></span></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>2 · One sentence, two passives</h2>
+  <p class="task">Make each active sentence passive in two ways: (a) with the <b>person</b> as the subject, (b) with the <b>thing</b> as the subject. Leave out the agent (<i>by …</i>) if it adds no information.</p>
+  <ol class="items" id="ex2"></ol>
+  <div class="bar"><button data-check="ex2">Check</button><button class="ghost" data-hint="ex2">Give me a hint</button><button class="ghost" data-reset="ex2">Start again</button><span class="score" id="ex2-score"></span></div>
+</div></section>
+
+<style>
+.story{background:var(--paper);border-radius:14px;padding:clamp(18px,3vw,32px);line-height:2.3}
+.story h3{font-family:Lexend,sans-serif;font-size:20px;margin:0 0 6px;line-height:1.3}
+.story p{margin:0 0 12px}
+.gap{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.gap sup{font-family:Lexend,sans-serif;color:var(--blue);font-weight:600;font-size:12px}
+.gap input{width:11.5em;min-height:38px;padding:4px 8px;display:inline-block}
+.gap .v{color:var(--muted)}
+.gap .mark{width:1.1em;font-size:17px}
+.hints{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;color:var(--blue);font-size:16px}.hints li{background:var(--paper);border-radius:8px;padding:8px 12px}.hints b{font-family:Lexend,sans-serif}
+@media(max-width:600px){.gap{white-space:normal;flex-wrap:wrap}.gap input{width:10em}}
+</style>
+<section><div class="wrap">
+  <h2>3 · My first week in Brighton</h2>
+  <p class="task">Complete the text with the correct passive form of the verb in brackets. In every gap, the <b>person</b> is the subject. Think carefully about the tense.</p>
+  <div class="story" id="ex3">
+    <h3>My first week in Brighton</h3>
+    <p>Last September I spent a term at Fernhill School in Brighton as an exchange student. Before I left Switzerland, I [[1]] (promise) a room of my own by my host family, so I was a bit disappointed when I [[2]] (tell) on arrival that I would be sharing with their daughter, Maya. In the end, it was the best thing that could have happened.</p>
+    <p>On the first morning, all the new students [[3]] (give) a timetable, a map and a password for the school computers. Then we [[4]] (show) the library, the science labs and the canteen by two older students. At Fernhill, every new student [[5]] (assign) a "buddy" for the first month, and mine was Maya, of course. She is very popular: she [[6]] (award) the school's prize for helpfulness three years in a row!</p>
+    <p>On Wednesday my laptop stopped working, but I [[7]] (lend) one by the IT department until mine was repaired. At the moment, the exchange students [[8]] (teach) British history by Mr Hall, who makes every lesson feel like a story. Next term, we [[9]] (offer) extra writing classes, which I am really looking forward to.</p>
+    <p>On Friday afternoon, each of us [[10]] (hand) a small welcome present by the head teacher – a Fernhill hoodie. I have worn it almost every day since.</p>
+  </div>
+  <ul class="hints" id="ex3-hints" aria-live="polite"></ul>
+  <div class="bar"><button data-check="ex3">Check</button><button class="ghost" data-hint="ex3">Give me a hint</button><button class="ghost" data-reset="ex3">Start again</button><span class="score" id="ex3-score"></span></div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line)}
+footer .wrap{padding-top:22px;padding-bottom:40px}
+footer h4{font:600 13px Lexend,sans-serif;color:var(--muted);margin:0 0 4px}
+footer p{font-size:14px;color:var(--muted);margin:0;max-width:70ch}
+</style>
+<footer><div class="wrap">
+  <h4>How this exercise was made</h4>
+  <p>Mr Churchman and Claude (an AI assistant made by Anthropic) wrote this together in December 2026. I chose the grammar point and set the three tasks. Claude wrote the sentences and the text and built this page; I changed what needed changing and checked every answer myself. If the page marks your answer wrong and you think you are right, tell me – that is my mistake, not the computer's.</p>
+</div></footer>
+
+<script>
+{
+const EX1=[
+ ["The job was offered to Sarah last week.",["Sarah was offered the job last week"]],
+ ["A letter of apology was sent to all the customers.",["All the customers were sent a letter of apology","All customers were sent a letter of apology"]],
+ ["A full refund has been promised to the passengers.",["The passengers have been promised a full refund"]],
+ ["A bunch of flowers is being sent to my grandmother.",["My grandmother is being sent a bunch of flowers"]],
+ ["Extra homework had been given to the whole class.",["The whole class had been given extra homework"]],
+ ["A second chance should be given to him.",["He should be given a second chance"]],
+ ["The truth has never been told to us.",["We have never been told the truth"]],
+ ["The way was shown to the tourists by a police officer.",["The tourists were shown the way by a police officer"]],
+ ["The results will be sent to you by email.",["You will be sent the results by email"]],
+ ["Some money was lent to them by the bank.",["They were lent some money by the bank"]]
+];
+const EX2=[
+ ["Someone sent my brother a strange parcel last week.",
+  ["My brother was sent a strange parcel last week","Last week my brother was sent a strange parcel"],
+  ["A strange parcel was sent to my brother last week","Last week a strange parcel was sent to my brother"]],
+ ["The school has offered Lena a place on the exchange programme.",
+  ["Lena has been offered a place on the exchange programme","Lena has been offered a place on the exchange programme by the school"],
+  ["A place on the exchange programme has been offered to Lena","A place on the exchange programme has been offered to Lena by the school"]],
+ ["They will show the visitors the new laboratory tomorrow.",
+  ["The visitors will be shown the new laboratory tomorrow","Tomorrow the visitors will be shown the new laboratory"],
+  ["The new laboratory will be shown to the visitors tomorrow","Tomorrow the new laboratory will be shown to the visitors"]]
+];
+const EX3=[
+ ["had been promised","was promised"],["was told"],["were given"],["were shown"],["is assigned"],
+ ["has been awarded"],["was lent"],["are being taught"],["will be offered","are going to be offered","are being offered"],["was handed"]
+];
+
+const HINTS={
+ 'e1-0':"Start with <i>Sarah</i>. Past simple passive: <i>was/were</i> + past participle.",
+ 'e1-1':"Start with <i>All the customers</i>. The subject is plural, and you don't need <i>to</i> any more.",
+ 'e1-2':"Start with <i>The passengers</i>. Present perfect passive with a plural subject: <i>have been</i> + …",
+ 'e1-3':"Start with <i>My grandmother</i>. Present continuous passive: <i>is/are being</i> + …",
+ 'e1-4':"Start with <i>The whole class</i>. The past perfect stays the same: <i>had been</i> + …",
+ 'e1-5':"<i>him</i> becomes <i>he</i>. The modal stays: <i>should be</i> + …",
+ 'e1-6':"<i>us</i> becomes <i>we</i>. Keep <i>never</i> in the same place: <i>have never been</i> + …",
+ 'e1-7':"Start with <i>The tourists</i>. Plural, past simple. Keep the agent at the end: <i>… by a police officer</i>.",
+ 'e1-8':"<i>you</i> stays <i>you</i>. Future passive: <i>will be</i> + … Keep <i>by email</i> at the end.",
+ 'e1-9':"<i>them</i> becomes <i>they</i>. Plural, past simple. Keep <i>by the bank</i> at the end.",
+ 'e2-0a':"Start with <i>My brother</i>. Leave out <i>someone</i> – it tells us nothing.",
+ 'e2-0b':"Start with <i>A strange parcel</i>. Which word do you need before <i>my brother</i> now?",
+ 'e2-1a':"Start with <i>Lena</i>. The active is present perfect, so the passive is too: <i>has been</i> + …",
+ 'e2-1b':"Start with <i>A place on the exchange programme</i>. Don't forget the word before <i>Lena</i>.",
+ 'e2-2a':"Start with <i>The visitors</i>. Future passive: <i>will be</i> + … Leave out <i>they</i>.",
+ 'e2-2b':"Start with <i>The new laboratory</i>. Which word do you need before <i>the visitors</i>?",
+ 'e3-0':"The promise was made <b>before</b> she left – earlier than the other past events. Which tense shows that?",
+ 'e3-1':"One finished event in the past. The subject is <i>I</i>.",
+ 'e3-2':"One finished event in the past. Is the subject singular or plural?",
+ 'e3-3':"Same tense as gap 3. The subject is <i>we</i>.",
+ 'e3-4':"This is a general rule at the school, true every year. Which tense do we use for that?",
+ 'e3-5':"<i>Three years in a row</i> – a time period up to now. Which tense connects the past to the present?",
+ 'e3-6':"One finished event on Wednesday. The subject is <i>I</i>.",
+ 'e3-7':"<i>At the moment</i> – it is happening now, in progress.",
+ 'e3-8':"<i>Next term</i> – it hasn't happened yet.",
+ 'e3-9':"<i>Each of us</i> – singular or plural verb? And when did it happen?"
+};
+const norm=s=>' '+s.toLowerCase().replace(/[’‘`]/g,"'")
+ .replace(/won't/g,'will not').replace(/can't|cannot/g,'can not').replace(/n't/g,' not')
+ .replace(/'ve/g,' have').replace(/'ll/g,' will').replace(/'re/g,' are').replace(/\bi'm/g,'i am')
+ .replace(/'s been/g,' has been').replace(/'s being/g,' is being')
+ .replace(/programme/g,'program').replace(/[.,!?;:"–—-]/g,' ').replace(/\s+/g,' ').trim()+' ';
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fieldHTML=(id,label)=>`<div class="field"><input id="${id}" autocomplete="off" spellcheck="false" aria-label="${esc(label)}"><span class="mark" id="${id}-m" aria-live="polite"></span></div><p class="key" id="${id}-k"></p>`;
+
+const keys={};
+document.getElementById('ex1').innerHTML=EX1.map(([q,a],i)=>{keys['e1-'+i]=a;return `<li class="item"><span class="num">${i+1}</span><div><p class="prompt">${esc(q)}</p>${fieldHTML('e1-'+i,'Answer '+(i+1))}</div></li>`}).join('');
+document.getElementById('ex2').innerHTML=EX2.map(([q,a,b],i)=>{keys['e2-'+i+'a']=a;keys['e2-'+i+'b']=b;return `<li class="item"><span class="num">${i+1}</span><div><p class="prompt"><b>${esc(q)}</b></p><p class="sub">(a) Person as subject</p>${fieldHTML('e2-'+i+'a','Sentence '+(i+1)+' a')}<p class="sub">(b) Thing as subject</p>${fieldHTML('e2-'+i+'b','Sentence '+(i+1)+' b')}</div></li>`}).join('');
+const story=document.getElementById('ex3');
+story.innerHTML=story.innerHTML.replace(/\[\[(\d+)\]\]/g,(m,n)=>{const id='e3-'+(n-1);keys[id]=EX3[n-1];return `<span class="gap"><sup>${n}</sup><input id="${id}" autocomplete="off" spellcheck="false" aria-label="Gap ${n}"><span class="mark" id="${id}-m" aria-live="polite"></span></span>`});
+
+const ids=ex=>Object.keys(keys).filter(k=>k.startsWith('e'+ex.slice(2)+'-'));
+const setMark=(id,state)=>{const inp=document.getElementById(id),m=document.getElementById(id+'-m');inp.classList.remove('ok','bad');m.className='mark';m.textContent='';if(state){inp.classList.add(state);m.classList.add(state);m.textContent=state==='ok'?'✓':'✗';m.setAttribute('aria-label',state==='ok'?'correct':'not correct')}};
+const isRight=id=>{const v=norm(document.getElementById(id).value);return v.trim()!==''&&keys[id].some(a=>norm(a)===v)};
+
+function check(ex){let r=0;const list=ids(ex);list.forEach(id=>{const ok=isRight(id);if(ok)r++;setMark(id,document.getElementById(id).value.trim()?(ok?'ok':'bad'):'bad')});document.getElementById(ex+'-score').textContent=`${r} / ${list.length}`}
+function hint(ex){const open=ids(ex).filter(id=>!isRight(id));if(ex==='ex3'){document.getElementById('ex3-hints').innerHTML=open.length?open.map(id=>`<li><b>${+id.slice(3)+1}</b> · ${HINTS[id]}</li>`).join(''):'<li>Everything is correct – no hints needed!</li>';return}ids(ex).forEach(id=>{const k=document.getElementById(id+'-k');if(open.includes(id)){k.innerHTML=HINTS[id];k.classList.add('show')}else k.classList.remove('show')});if(!open.length)document.getElementById(ex+'-score').textContent='All correct – no hints needed!'}
+function reset(ex){ids(ex).forEach(id=>{document.getElementById(id).value='';setMark(id,null);const k=document.getElementById(id+'-k');if(k)k.classList.remove('show')});if(ex==='ex3')document.getElementById('ex3-hints').innerHTML='';document.getElementById(ex+'-score').textContent=''}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.check)check(b.dataset.check);if(b.dataset.hint)hint(b.dataset.hint);if(b.dataset.reset)reset(b.dataset.reset)});
+document.addEventListener('input',e=>{if(e.target.id&&keys[e.target.id])setMark(e.target.id,null)});
+}
+</script>
+</body>
+</html>
