@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Past modals · Unit 10</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:1em}body{margin:0;background:#f7f6f1;color:#203c39;font:17px/1.55 "Segoe UI",Arial,sans-serif}header{background:#143f40;color:#fff;padding:40px max(5vw,calc((100vw - 880px)/2)) 32px}header p{margin:0;color:#d9ebe4}header small{letter-spacing:.12em;text-transform:uppercase;color:#dbdfaa}h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.15}h1{font-size:clamp(42px,7vw,72px);margin:8px 0}main,footer{width:min(92%,880px);margin:auto}nav{display:flex;flex-wrap:wrap;gap:8px;padding:18px 0}a{color:#155c54;text-underline-offset:3px}nav a{padding:5px 12px;border:1px solid #adbfaf;border-radius:20px;text-decoration:none}section,details{background:white;border:1px solid #d8ded3;border-radius:12px;padding:clamp(16px,4vw,32px);margin-bottom:20px}summary{cursor:pointer;font: bold 21px Georgia}summary span,.time{font:14px "Segoe UI",sans-serif;color:#506d65}.reference p{margin:.6em 0}.examples{border-left:4px solid #bc824c;padding-left:16px}h2{font-size:31px;margin:5px 0}section>p{margin-top:7px}article{padding:20px 0;border-top:1px solid #dce2da}article p{margin:3px 0}h3{margin:0 0 7px;font: bold 14px "Segoe UI",sans-serif;color:#52756e}.choices{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}button,input,select{font:inherit;color:inherit}button,select,input{border:1px solid #99ada5;border-radius:7px;padding:7px 12px;background:#fff}button{cursor:pointer}button:hover{background:#eaf2ea}button[aria-pressed=true]{background:#204f49;color:white}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #be742e;outline-offset:3px}input{width:min(100%,250px)}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}.check{background:#20584f;color:white}.check:hover{background:#143f40}.feedback:not(:empty){margin-top:10px;padding:8px 12px;background:#f9f0df;border-radius:6px}.feedback.good{background:#e6f2e9}footer{padding:0 0 30px;font-size:14px}progress{width:min(180px,40vw);accent-color:#24735d;vertical-align:middle}.status{display:flex;align-items:center;gap:12px;margin:0 0 18px}.cue{font-size:.94em;color:#47635b}
+</style></head><body><header><small>Unit 10 · Upper intermediate</small><h1>Past modals</h1><p>Self-study practice</p></header><main><nav aria-label="Session sections"><a href="#ref">Reference</a><a href="#ex1">1 · Events</a><a href="#ex2">2 · Meaning</a><a href="#ex3">3 · Replies</a><a href="#ex4">4 · Transformations</a></nav><div class="status"><progress max="30" value="0" aria-label="Correct answers"></progress><span id="score" aria-live="polite">0 of 30 correct</span></div>
+<details open id="ref" class="reference"><summary>Quick reference </summary><p><b>Form</b> &nbsp; modal + <b>have</b> + past participle, as in <i>might have left</i> or <i>shouldn’t have gone</i>.</p><div class="examples"><p>“Kim <b>could have taken</b> the bus. Shall we ask her?” Her journey is a mystery.</p><p>“Kim <b>could have taken</b> the bus, but she chose to walk.” The bus was an opportunity she didn’t take.</p></div><p><b>Weigh the evidence.</b> <i>Must have</i> signals a strong deduction. <i>Can’t have</i> rules something out. <i>May/might/could have</i> offer possible explanations. <i>That’ll have been Kim</i> confidently identifies someone after the event.</p><p><b>Read the context.</b> “They <i>should have arrived</i> by now” expresses an expectation. “You <i>should have told</i> me” criticises someone for keeping quiet. “I <i>needn’t have rushed</i>” means I rushed and later realised I had plenty of time.</p><p><b>Listen for the attitude.</b> <i>You might/could have helped!</i> expresses annoyance. <i>You should have seen it!</i> draws attention to a memorable moment. <i>I might have known …</i> introduces a predictable irritation. <i>I’d have thought …</i> introduces an assumption.</p></details><div id="tasks"></div><p id="finish" role="status"></p></main><footer>Designed by Mr Churchman and ChatGPT.</footer><script>
+const outcomes=['It happened','It didn’t happen','Still uncertain'];
+// Each choice item has a context, a question, options, a key, a hint and an explanation.
+const events=[
+['“Any idea where Finn went?” “He could have caught the early train. His bike’s still here.”','Did Finn catch the early train?',outcomes,2,'Does the bike tell you which train he took?','The bike is a clue, but the early train is only one possible explanation.'],
+['“How was the journey?” “We could have caught the early train, but we stopped for breakfast and took the next one.”','Did they catch the early train?',outcomes,1,'Look at what they did after breakfast.','Taking the next train tells us they missed the earlier opportunity.'],
+['“You look exhausted.” “I needn’t have stayed up to finish the poster. The deadline’s next Friday!”','Did the speaker stay up?',outcomes,0,'When did the speaker discover the real deadline?','The speaker stayed up and then discovered that the late night had been unnecessary.'],
+['“Is your camera OK?” “Yes, I caught it just in time. It could have smashed on the rocks.”','Did the camera smash on the rocks?',outcomes,1,'What does “just in time” tell you?','Catching the camera prevented the possible accident.'],
+['“Why is Jo upset?” “I shouldn’t have read her message aloud. I’ve apologised.”','Did the speaker read the message aloud?',outcomes,0,'What is the speaker apologising for?','The speaker regrets reading the message aloud and has apologised for doing it.'],
+['“Has the parcel arrived?” “It should have reached the shop by now, but the tracking page is down.”','Has the parcel reached the shop?',outcomes,2,'Can either speaker check the delivery?','The speaker expects the parcel to be there, but its arrival is unconfirmed.']
+];
+const meanings=[
+['“You might have saved me a seat! Now I’m stuck in the front row.”','What is the speaker saying?',['Perhaps you saved me a seat somewhere.','I’m annoyed that you didn’t save me a seat.','I’m sorry I forgot to save you a seat.'],1,'Who ended up in the front row?','The unwanted front-row seat explains the speaker’s reproach.'],
+['“You should have seen our headteacher when the lights came back on. She was still playing air guitar!”','What does the speaker mean?',['You ought to apologise for leaving early.','I expected you to notice who switched the lights on.','I wish you’d seen it. It was hilarious.'],2,'What makes the scene worth describing?','The air guitar is a funny detail the speaker wants to share.'],
+['“The last biscuit’s gone. I might have known Ben would take it. He does it every week.”','How does the speaker feel?',['Annoyed, though hardly surprised.','Unsure whether Ben likes biscuits.','Sorry that Ben missed out again.'],0,'Which words describe a habit?','“Every week” makes Ben’s irritating behaviour predictable.'],
+['“Only four people signed up for the ski trip.” “Really? I’d have thought it would be more popular.”','What does the second speaker mean?',['Four places should be enough.','I expected more people to sign up.','I still have no idea how many signed up.'],1,'Why does the speaker say “Really?”','The small number challenges the speaker’s assumption about the trip.'],
+['“Someone dropped off your boots while you were out.” “That’ll have been Nina. She borrowed them on Saturday.”','What is the second speaker doing?',['Predicting Nina’s next visit.','Suggesting that Nina still needs the boots.','Confidently identifying the visitor.'],2,'Had the visitor already left?','The visit is over, and the loan gives the speaker a reason to identify Nina.'],
+['“Sorry, did I wake you when I called?” “You can’t have woken me. I was wide awake, waiting for my train.”','What does the reply mean?',['I’m sure your call didn’t wake me.','Perhaps I slept through your call.','You shouldn’t have called so late.'],0,'Was the speaker asleep when the phone rang?','The speaker rules out being woken by the call.']
+];
+const replies=[
+['“Did you have to print all sixty pages?”','“No. I ___ them. The teacher had a copy for everyone.”','print',['should','needn’t'],['needn’t have printed'],'The printing happened. Was it necessary?','The spare copies made the printing unnecessary.'],
+['“Could Leo have painted this mural in 1998?”','“He ___ it. He was born in 2007.”','paint',['can’t','might'],['can’t have painted','couldn’t have painted'],'Compare the two years. Which modal rules it out?','Leo’s birth date makes it impossible for him to have painted the mural.'],
+['“How was the concert?”','“We ___ earlier. By the time we got there, our favourite song was over.”','leave',['may','should'],['should have left'],'They regret their late start. What is the past participle of leave?','Missing their favourite song makes them wish they had left earlier.'],
+['“Why did you tell Eli about the party? It was a surprise!”','“I know. I ___ anything.”','say',null,['shouldn’t have said','ought not to have said','oughtn’t to have said'],'Express regret about something you did. Use a negative modal.','The speaker said something and now regrets spoiling the surprise.'],
+['“The changing-room floor is covered in wet footprints.”','“Someone ___ through here in wet boots. Look, the prints go right up to the door.”','walk',null,['must have walked'],'Draw a strong positive deduction from the footprints.','The trail of footprints makes the speaker confident that someone walked through.'],
+['“Why hasn’t Ali replied?”','“He ___ his phone at home. I’m only guessing.”','leave',null,['may have left','might have left','could have left'],'Suggest one possible explanation. Remember the irregular participle of leave.','“I’m only guessing” allows may have left, might have left or could have left.']
+];
+const deductions=[
+ [
+  "There are fresh towels in our room every morning. Clearly someone changes them every day.",
+  "The towels in our room ___ every day.",
+  null,
+  null,
+  [
+   "must be changed"
+  ],
+  "Who receives the action? Keep the daily routine in the present.",
+  "Every day signals a routine. With the towels as subject, changes becomes must be changed."
+ ],
+ [
+  "I can hear a violin through the wall. Clearly someone is rehearsing next door.",
+  "Someone ___ next door.",
+  null,
+  null,
+  [
+   "must be rehearsing"
+  ],
+  "What is happening as the speaker listens?",
+  "The music is audible now, so the deduction describes a rehearsal in progress."
+ ],
+ [
+  "This receipt is dated Friday. It’s impossible that you bought the jacket on Saturday.",
+  "You ___ the jacket on Saturday.",
+  null,
+  null,
+  [
+   "can’t have bought"
+  ],
+  "The receipt rules out a completed purchase on that day.",
+  "The date contradicts a claim about a finished purchase, so use can’t have bought."
+ ],
+ [
+  "The sound engineer played back the entire conversation. Clearly the microphone was recording while we were arguing.",
+  "The microphone ___ while we were arguing.",
+  null,
+  null,
+  [
+   "must have been recording"
+  ],
+  "Keep the sense of two activities happening at the same time in the past.",
+  "The playback is evidence of a recording that was in progress during the argument."
+ ],
+ [
+  "Look at the spelling of my name on this ticket. I’m certain this isn’t my ticket.",
+  "This ___ my ticket.",
+  null,
+  null,
+  [
+   "can’t be"
+  ],
+  "Are you ruling out the ticket’s present identity or a past event?",
+  "The spelling rules out the ticket being mine now."
+ ],
+ [
+  "The parcel reached us in Zürich yesterday. It’s impossible that the shop sent it from London this morning.",
+  "The parcel ___ from London this morning.",
+  null,
+  null,
+  [
+   "can’t have been sent"
+  ],
+  "The parcel arrived yesterday. Rule out a later dispatch and make the parcel the subject.",
+  "Yesterday’s delivery rules out dispatch this morning. The parcel received the action, so use can’t have been sent."
+ ],
+ [
+  "Jonas is waving at us from the platform. It’s impossible that he’s travelling on the train that just left.",
+  "He ___ on that train.",
+  null,
+  null,
+  [
+   "can’t be travelling",
+   "can’t be traveling"
+  ],
+  "He is on the platform now. Which ongoing activity does that rule out?",
+  "Seeing Jonas on the platform rules out his travelling on the train at this moment."
+ ],
+ [
+  "The same incorrect total appears on every bill this month. Clearly the till has been adding the tax twice.",
+  "The till ___ the tax twice.",
+  null,
+  null,
+  [
+   "must have been adding"
+  ],
+  "Preserve the idea of a repeated process continuing up to the present.",
+  "The repeated error across the month points to an ongoing process."
+ ],
+ [
+  "I watched the final from kick-off to the last whistle. I’m certain Ada wasn’t on the pitch at any point.",
+  "Ada ___ on the pitch during the final.",
+  null,
+  null,
+  [
+   "can’t have been"
+  ],
+  "You are ruling out a state during a finished match.",
+  "The whole match is over, so the past state takes have been."
+ ],
+ [
+  "Nina gets all our rehearsal updates by email. She’s surprised by the new venue, so clearly she hasn’t been reading them lately.",
+  "She ___ our rehearsal updates lately.",
+  null,
+  null,
+  [
+   "can’t have been reading"
+  ],
+  "Keep the focus on a recent pattern of behaviour.",
+  "Lately and the repeated updates point to a continuing pattern the speaker rules out."
+ ],
+ [
+  "Both copies of the essay contain the same handwritten corrections. I’m sure one writer copied from the other.",
+  "One writer ___ from the other.",
+  null,
+  null,
+  [
+   "must have copied"
+  ],
+  "Which modal expresses confidence that a completed action happened?",
+  "The shared corrections are evidence of an earlier act of copying."
+ ],
+ [
+  "The stage was bare when we left. Now there’s a grand piano on it. Clearly someone brought it in overnight.",
+  "The grand piano ___ in overnight.",
+  null,
+  null,
+  [
+   "must have been brought"
+  ],
+  "What happened to the piano between the two visits? Check the past participle of bring.",
+  "The piano’s presence points to a completed action. With the piano as subject, brought becomes must have been brought."
+ ]
+];
+const sections=[
+['What actually happened?','Read each exchange. Decide what it tells you about the event in the question.',events],
+['What does the speaker mean?','Choose the paraphrase that best captures the speaker’s attitude or meaning.',meanings],
+['Complete the reply','For 1–3, choose a modal and type have + past participle. For 4–6, type the whole missing phrase using the verb and cue.',replies],
+['Make the deduction','Complete the second sentence so that it means the same as the first. Use must or can’t and the verb from the original sentence. Keep the same time reference and aspect. Type only the missing words.',deductions]];
+const el=(tag,t,cls)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;if(cls)e.className=cls;return e};
+const solved=new Set();
+function update(id,ok){if(ok)solved.add(id);else solved.delete(id);document.querySelector('progress').value=solved.size;document.querySelector('#score').textContent=solved.size+' of 30 correct';document.querySelector('#finish').textContent=solved.size===30?'Session complete. You’ve answered all 30 questions correctly.':''}
+function norm(s){return s.toLowerCase().replace(/[‘’]/g,"'").replace(/\bcan't\b|\bcan not\b/g,'cannot').replace(/n't\b/g,' not').replace(/'ve\b/g,' have').replace(/[.!?]+$/,'').trim().replace(/\s+/g,' ')}
+sections.forEach(([title,instruction,items],s)=>{const section=el('section');section.id='ex'+(s+1);section.append(el('span','Exercise '+(s+1),'time'),el('h2',title),el('p',instruction));document.querySelector('#tasks').append(section);
+if(s===3){const example=el('div',undefined,'examples');example.append(el('strong','Worked example'),el('p','The dog is dripping wet. Clearly it has been swimming.'),el('p','The dog must have been swimming.'));section.append(example)}
+items.forEach((q,i)=>{const a=el('article'),id=section.id+'-'+i,fb=el('p','','feedback');fb.setAttribute('aria-live','polite');section.append(a);a.append(el('h3','Item '+(i+1)),el('p',q[0]),el('p',q[1]));
+function feedback(ok,hint,why){update(id,ok);fb.classList.toggle('good',ok);fb.textContent=ok?'Correct. '+why:'Try again. '+hint}
+if(s<2){const group=el('div',undefined,'choices');a.append(group);q[2].forEach((t,k)=>{const b=el('button',t);group.append(b);b.setAttribute('aria-pressed','false');b.onclick=()=>{for(const other of group.children)other.setAttribute('aria-pressed',String(other===b));feedback(k===q[3],q[4],q[5])}})}
+else{const f=el('form',undefined,'controls');let sel;const inp=el('input');inp.autocomplete='off';inp.setAttribute('aria-label','Item '+(i+1)+' missing phrase');if(q[3]){sel=el('select');sel.setAttribute('aria-label','Choose a modal for item '+(i+1));sel.add(new Option('Choose a modal',''));q[3].forEach(m=>sel.add(new Option(m,m)));f.append(sel)}else if(s===2){a.append(el('p','Cue · '+q[5],'cue'))}
+if(s===2)a.append(el('p','Verb · '+q[2],'cue'));a.append(f);const b=el('button','Check','check');f.append(inp,b);f.oninput=()=>{update(id,false);fb.textContent='';fb.classList.remove('good')};f.onsubmit=e=>{e.preventDefault();if(!inp.value.trim()||(sel&&!sel.value)){fb.textContent='Complete both parts of the phrase.'.replace('both parts of the phrase',sel?'both parts of the phrase':'the missing phrase');return}const value=norm((sel?sel.value+' ':'')+inp.value.trim());feedback(q[4].some(v=>norm(v)===value),s===3||q[3]?q[5]:'Check the modal, have and the past participle of '+q[2]+'.',q[6])}}
+a.append(fb)})});
+</script></body></html>
