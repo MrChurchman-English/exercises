@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noun suffixes – Practice 2 | B1+</title>
+<style>
+  :root {
+    --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --bg: #f7f7f5; --card: #ffffff;
+    --accent: #1f3864; --accent-soft: #e8eef7; --ok: #157347; --ok-soft: #e6f4ec; --bad: #b42318; --bad-soft: #fdecea;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 28px 18px 40px; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; color: var(--accent); }
+  .sub { color: var(--muted); margin: 0 0 22px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 2px solid var(--line); margin-bottom: 20px; }
+  .tab { border: none; background: none; padding: 10px 14px; font: inherit; font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+  .tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .task { background: var(--accent-soft); border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; }
+  .task h2 { margin: 0 0 4px; font-size: 1.15rem; }
+  .task p { margin: 0; }
+  ol.items { list-style: none; padding: 0; margin: 0; counter-reset: n; }
+  ol.items > li { counter-increment: n; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px 12px 48px; margin-bottom: 10px; position: relative; }
+  ol.items > li::before { content: counter(n); position: absolute; left: 14px; top: 12px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .8rem; font-weight: 700; display: grid; place-items: center; }
+  li.ok { border-color: var(--ok); background: var(--ok-soft); }
+  li.bad { border-color: var(--bad); background: var(--bad-soft); }
+  .base { font-weight: 700; font-size: 1.05rem; }
+  .cls { color: var(--muted); font-size: .9rem; margin-left: 6px; }
+  .choices { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .choice { font: inherit; font-weight: 600; padding: 6px 16px; border-radius: 20px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .choice:hover:not(:disabled) { background: var(--accent-soft); }
+  .choice:disabled { cursor: default; opacity: .55; }
+  .choice.picked-ok { background: var(--ok); border-color: var(--ok); color: #fff; opacity: 1; }
+  .choice.picked-bad { background: var(--bad); border-color: var(--bad); color: #fff; opacity: 1; }
+  .choice.show-ok { border-color: var(--ok); color: var(--ok); opacity: 1; }
+  .cap { font-variant: small-caps; font-weight: 700; letter-spacing: .03em; color: var(--accent); white-space: nowrap; }
+  .wrong { text-decoration: underline wavy var(--bad); text-underline-offset: 3px; font-weight: 600; }
+  input.gap { font: inherit; padding: 3px 8px; border: none; border-bottom: 2px solid var(--accent); background: #fff; width: 10.5em; max-width: 100%; border-radius: 3px 3px 0 0; }
+  input.gap:focus { outline: 2px solid var(--accent-soft); }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+  .fb { margin-top: 6px; font-size: .93rem; }
+  .fb:empty { display: none; }
+  li.ok .fb { color: var(--ok); }
+  li.bad .fb { color: var(--bad); }
+  .fb .expl { color: var(--ink); }
+  .bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+  .btn { font: inherit; font-weight: 600; padding: 9px 18px; border-radius: 6px; border: 1.5px solid var(--accent); cursor: pointer; background: var(--accent); color: #fff; }
+  .btn.ghost { background: #fff; color: var(--accent); }
+  .score { font-weight: 700; color: var(--accent); }
+  footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid var(--line); font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .75rem; color: var(--muted); }
+  footer strong { font-weight: 600; }
+
+:root{--accent:#173952;--accent-soft:#e7f1f4;--bg:#f5f7f8}
+header{background:#173952;color:white;border-radius:16px;padding:22px;margin-bottom:16px}
+header h1{color:white;font-size:2rem;letter-spacing:-1px}
+header small{font-weight:bold;color:#9fe1d0;letter-spacing:2px}
+progress{display:block;width:100%;height:10px;accent-color:#39bd9f;margin-top:9px}
+.tab{flex:1;padding:10px 3px;font-size:.92rem}
+.task{border-left:4px solid #147767}
+.cap{color:#11655e;font-weight:700;font-size:.85rem;letter-spacing:1px}
+input.gap{background:#eff4f7;margin:3px 0}
+input.gap:focus,button:focus-visible{outline:3px solid #d9973d}
+button{min-height:40px}
+.fb{font-weight:500}
+li.bad{background:#fff6ee}
+#ex2{background:white;border-radius:12px;padding:10px}
+#ex2 li{border:none;margin:0;padding-top:9px;padding-bottom:9px}
+#ex2 li:before{top:11px}
+#ex2 li:nth-child(4),#ex2 li:nth-child(8){margin-top:15px}
+footer{font: .82rem/1.6 system-ui}
+.score{display:block;margin-top:12px}
+@media(max-width:480px){.wrap{padding:12px}.choice{padding:5px 10px}.tab{font-size:.83rem}ol.items>li{padding-left:42px}ol.items>li:before{left:9px}}
+</style></head><body><main class="wrap">
+<header><small>B1+ &nbsp; / &nbsp; WORD FORMATION &nbsp; 02</small><h1>Noun suffixes</h1>
+<div id="total" aria-live="polite"></div><progress max="26" value="0" aria-label="Correct answers"></progress></header>
+<nav class="tabs" aria-label="Exercises"></nav><div id="work"></div>
+<footer><strong>How this exercise was made</strong><br>Mr Churchman chose the suffixes and worked with ChatGPT to create these exercises. If you think your answer should be accepted, please tell Mr Churchman.</footer></main>
+<script>
+const data=[[["ill","illness","The doctor said my _ was caused by a virus.","Keep both l’s and add a suffix that describes a state.","ity ness ance"],["national","nationality","The form asks for your name, date of birth and _.","Keep the whole adjective and add three letters.","ness ence ity"],["tolerant","tolerance","Our school encourages _ of people with different opinions.","Change the final -ant to a noun ending.","ance ment tion"],["silent","silence","There was complete _ in the room when the head teacher walked in.","Look for the noun ending that replaces -ent.","ness ity ence"],["equip","equipment","We need some new climbing _ for our school gym.","Keep the verb and add four letters. The noun is uncountable.","ation ment ance"],["protect","protection","Wear a hat for _ against the sun.","The final t of the verb is also the first letter of the ending.","tion ment sion"],["champion","championship","The two teams will play for the national _ next weekend.","The noun describes a title you can win.","hood ship ness"],["boy","boyhood","Grandpa spent his _ on a farm. He moved to the city when he was eighteen.","You need the ending for a time in someone’s life.","ship ness hood"]],[["design","designer","Mia designs websites for local businesses. She’s a web _.","Mia does the work. Add two letters to the verb."],["send","sender","A parcel arrived without a name or return address. I have no idea who the _ is.","Who put the parcel in the post?"],["address","addressee","The envelope says ‘To Sam Green’. Sam is the _ of the letter.","The letter is meant for Sam. Keep both s’s and add two vowels."],["examine","examiner","In my speaking test, the _ asked me to compare two photos.","This person asks the questions. The verb already ends in e."],["examine","examinee","The person taking the test is called the _.","Someone else is testing this person. The noun ends in a double vowel."],["direct","director","Luca tells the film crew where to put the cameras. He’s the film _.","Luca gives instructions. Try the ending that starts with o."],["pay","payee","On a bank form, the person who receives the money is called the _.","This person is paid. Keep the y and add two identical letters."],["pay","payer","The bank also needs the name of the person making the payment. That person is the _.","This person sends the money. Keep the y and add two different letters."]],[["select","selection","Last autumn, our class organised a film festival. We started by watching a _ of short films made by students.","Keep the t and add three letters."],["original","originality","We wanted to give a prize for _ to the film with the most unusual idea.","Keep the adjective and add a three-letter ending."],["discuss","discussion","We had a long _ about whether to include a film shot entirely inside a fridge.","Keep both s’s. The noun ends in -sion."],["willing","willingness","Thanks to two older students and their _ to help, we managed to watch all forty films in one weekend.","Keep -ing and add an ending that describes a quality."],["permit","permission","Before we could show the films in public, we had to ask each film-maker for _.","Replace the final t with a double s, then add three letters."],["invite","invitations","Next, we sent out more than a hundred _ to parents and friends.","Drop the final e. Remember that you sent more than one."],["generous","generosity","A local cinema let us use its biggest screen for free. We were amazed by the owner’s _.","Replace -ous with -osity."],["announce","announcement","On opening night, our teacher made a short _ asking everyone to switch off their phones.","Keep the final e and add a four-letter suffix."],["appear","appearance","Everyone laughed when the star of the fridge film made his first _ on screen, dressed as a giant banana.","Keep the verb and add an ending that starts with a."],["partner","partnership","The festival was such a success that the cinema suggested a long-term _ with our school. See you next year!","Choose the suffix for a working relationship."]]];
+const names=['Choose the suffix','Who’s who?','Film festival'];
+const intro=['Choose the ending of the noun that fits each gap. The spelling of the base word may change.','Use the verb in capitals to form a noun ending in <b>-er</b>, <b>-or</b> or <b>-ee</b>. Who does the action? Who receives it?','Complete this school magazine article using nouns formed from the words in capitals. Check the spelling and decide whether you need a plural.'];
+const $=s=>document.querySelector(s);
+function score(){
+let n=document.querySelectorAll('li.ok').length;
+$('progress').value=n;
+$('#total').textContent=n===26?'Well done! All 26 answers are correct.':n+' / 26 correct';
+data.forEach((a,i)=>{
+let k=document.querySelectorAll('#ex'+i+' .ok').length;
+$('#s'+i).textContent=k+' / '+a.length+' correct'+(k===a.length?' · Exercise complete!':'');
+});
+}
+function openTab(i){
+document.querySelectorAll('section').forEach((s,j)=>s.hidden=i!==j);
+document.querySelectorAll('.tab').forEach((b,j)=>b.setAttribute('aria-selected',i===j));
+}
+function build(i){
+const list=$('#ex'+i);list.replaceChildren();
+data[i].forEach(([base,word,line,hint,opts],j)=>{
+const li=document.createElement('li');list.append(li);
+li.innerHTML='<div class="cap">'+base.toUpperCase()+'</div>'+line.replace('_',i?'<input class="gap" aria-label="Gap '+(j+1)+' from '+base+'" spellcheck="false" autocapitalize="off" autocomplete="off">':'<strong>________</strong>')+(i?'':'<div class="choices"></div>')+'<div class="fb" aria-live="polite"></div>';
+const fb=li.querySelector('.fb');
+function mark(ok){
+li.className=ok?'ok':'bad';
+fb.textContent=ok?'✓ '+base+' → '+word:'Try again. '+hint;
+score();
+}
+if(!i){
+opts.split(' ').forEach(s=>{
+const b=document.createElement('button');b.textContent='-'+s;b.className='choice';
+li.querySelector('.choices').append(b);
+b.onclick=()=>{
+let ok=word.endsWith(s);b.disabled=true;b.classList.add(ok?'picked-ok':'picked-bad');
+if(ok){li.querySelector('strong').textContent=word;li.querySelectorAll('button').forEach(x=>x.disabled=true)}
+mark(ok);
+};
+});
+}else{
+let input=li.querySelector('input');
+li.check=()=>{
+let v=input.value.trim().toLowerCase().replace(/[.!?,]$/,'');
+if(!v){fb.textContent='Fill in this gap.';return}
+mark(v===word);
+};
+input.oninput=()=>{li.className='';fb.textContent='';score()};
+input.onkeydown=e=>{
+if(e.key==='Enter'){e.preventDefault();li.check();if(li.classList.contains('ok'))(li.nextElementSibling?.querySelector('input')||$('#check'+i)).focus()}
+};
+}
+});
+}
+data.forEach((a,i)=>{
+let b=document.createElement('button');b.className='tab';b.textContent=(i+1)+' · '+names[i];b.onclick=()=>openTab(i);$('nav').append(b);
+let p=document.createElement('section');$('#work').append(p);
+p.innerHTML='<div class="task"><h2>'+(i===2?'Our first film festival':names[i])+'</h2><p>'+intro[i]+(i?' Press Enter to check one answer or check them all below.':'')+'</p></div><ol class="items" id="ex'+i+'"></ol><div class="bar">'+(i?'<button class="btn" id="check'+i+'">Check answers</button>':'')+'<button class="btn ghost reset">Start again</button>'+(i<2?'<button class="btn ghost next">Next exercise →</button>':'')+'</div><span class="score" aria-live="polite" id="s'+i+'"></span>';
+if(i)$('#check'+i).onclick=()=>{p.querySelectorAll('li').forEach(l=>l.check());p.querySelector('li:not(.ok) input')?.focus()};
+p.querySelector('.reset').onclick=()=>{build(i);score();window.scrollTo(0,0)};
+if(i<2)p.querySelector('.next').onclick=()=>{openTab(i+1);window.scrollTo(0,0)};
+build(i);
+});
+openTab(0);score();
+</script></body></html>
